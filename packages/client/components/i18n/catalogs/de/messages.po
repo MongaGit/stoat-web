@@ -422,6 +422,7 @@ msgstr "Kann im Sprachkanal sprechen"
 #~ msgstr "Über"
 
 #: components/modal/modals/SignOutSessions.tsx
+#: src/interface/Friends.tsx
 msgid "Accept"
 msgstr "Akzeptieren"
 
@@ -447,7 +448,6 @@ msgid "Add"
 msgstr "Hinzufügen"
 
 #: components/modal/modals/AddFriend.tsx
-#: src/interface/Friends.tsx
 msgid "Add a new friend"
 msgstr "Einen neuen Freund hinzufügen"
 
@@ -467,6 +467,10 @@ msgstr "Bot Hinzufügen"
 msgid "Add friend"
 msgstr "Freund hinzufügen"
 
+#: src/interface/Friends.tsx
+msgid "Add Friend"
+msgstr ""
+
 #: components/modal/modals/AddMembersToGroup.tsx
 #: src/interface/channels/ChannelHeader.tsx
 msgid "Add friends to group"
@@ -475,6 +479,10 @@ msgstr "Freunde zur Gruppe hinzufügen"
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Add new members to the group"
 msgstr "Neue Mitglieder zur Gruppe hinzufügen"
+
+#: src/interface/Friends.tsx
+msgid "Add someone by their username to get started."
+msgstr ""
 
 #: components/app/interface/settings/server/sounds/SoundList.tsx
 msgid "Add sound"
@@ -519,6 +527,10 @@ msgstr "Erweitert"
 #: src/interface/Friends.tsx
 msgid "All"
 msgstr "Alle"
+
+#: src/interface/Friends.tsx
+msgid "All friends"
+msgstr ""
 
 #: components/app/menus/ServerContextMenu.tsx
 #: components/app/menus/shared/NotificationContextMenu.tsx
@@ -834,6 +846,7 @@ msgstr ""
 
 #: components/ui/components/features/profiles/ProfileStatus.tsx
 #: src/interface/channels/text/MemberSidebar.tsx
+#: src/interface/Friends.tsx
 #: src/interface/navigation/channels/HomeSidebar.tsx
 msgid "Busy"
 msgstr "Beschäftigt"
@@ -917,6 +930,7 @@ msgstr ""
 #: components/modal/modals/ViewAsRole.tsx
 #: src/interface/channels/forum/ForumPostView.tsx
 #: src/interface/channels/forum/ForumThread.tsx
+#: src/interface/Friends.tsx
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -2177,6 +2191,7 @@ msgstr "Finde eine Community basierend auf deinen Hobbys und Interessen."
 
 #: components/ui/components/features/profiles/ProfileStatus.tsx
 #: src/interface/channels/text/MemberSidebar.tsx
+#: src/interface/Friends.tsx
 #: src/interface/navigation/channels/HomeSidebar.tsx
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "Focus"
@@ -2248,9 +2263,17 @@ msgid "Frequently Used"
 msgstr ""
 
 #: src/interface/Friends.tsx
+msgid "Friend requests you send or receive show up here."
+msgstr ""
+
+#: src/interface/Friends.tsx
 #: src/interface/navigation/channels/HomeSidebar.tsx
 msgid "Friends"
 msgstr "Freunde"
+
+#: src/interface/Friends.tsx
+msgid "Friends who are online will show up here."
+msgstr ""
 
 #: components/ui/components/features/messaging/composition/picker/EmojiPicker.tsx
 msgid "from "
@@ -2466,6 +2489,7 @@ msgstr "ID zur Zwischenablage kopiert"
 
 #: components/ui/components/features/profiles/ProfileStatus.tsx
 #: src/interface/channels/text/MemberSidebar.tsx
+#: src/interface/Friends.tsx
 #: src/interface/navigation/channels/HomeSidebar.tsx
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "Idle"
@@ -2473,6 +2497,10 @@ msgstr "Abwesend"
 
 #: components/app/interface/settings/user/Accessibility.tsx
 msgid "If disabled, the Send Message button will only appear on mobile"
+msgstr ""
+
+#: src/interface/Friends.tsx
+msgid "Ignore"
 msgstr ""
 
 #: components/modal/modals/ReportContent.tsx
@@ -2488,7 +2516,11 @@ msgid "In the meantime, install Stoat from Google Play for a faster, smoother ex
 msgstr "Installiere in der Zwischenzeit Stoat auf Google Play für eine schneller und Flüssigere Erfahrung auf Android."
 
 #: src/interface/Friends.tsx
-msgid "Incoming"
+#~ msgid "Incoming"
+#~ msgstr ""
+
+#: src/interface/Friends.tsx
+msgid "Incoming friend request"
 msgstr ""
 
 #: components/app/interface/settings/user/keybinds/Keybinds.tsx
@@ -2984,6 +3016,7 @@ msgid "Mentions Only"
 msgstr "Nur Erwähnungen"
 
 #: components/app/menus/UserContextMenu.tsx
+#: src/interface/Friends.tsx
 msgid "Message"
 msgstr "Nachricht"
 
@@ -3271,12 +3304,20 @@ msgstr ""
 msgid "No file selected"
 msgstr ""
 
+#: src/interface/Friends.tsx
+msgid "No friends yet"
+msgstr ""
+
 #: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
 msgid "No GIFs found"
 msgstr "Keine GIFs gefunden"
 
 #: components/modal/modals/CreateInvite.tsx
 msgid "No limit"
+msgstr ""
+
+#: src/interface/Friends.tsx
+msgid "No pending requests"
 msgstr ""
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsOverview.tsx
@@ -3309,11 +3350,19 @@ msgid "No tags yet."
 msgstr ""
 
 #: src/interface/Friends.tsx
-msgid "Nobody here right now!"
-msgstr "Es ist gerade niemand da!"
+msgid "Nobody blocked"
+msgstr ""
+
+#: src/interface/Friends.tsx
+#~ msgid "Nobody here right now!"
+#~ msgstr "Es ist gerade niemand da!"
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
 msgid "Nobody is sharing video"
+msgstr ""
+
+#: src/interface/Friends.tsx
+msgid "Nobody's around right now"
 msgstr ""
 
 #: components/app/menus/ServerContextMenu.tsx
@@ -3386,6 +3435,7 @@ msgstr "Offizieller Server"
 
 #: components/ui/components/features/profiles/ProfileStatus.tsx
 #: src/interface/channels/text/MemberSidebar.tsx
+#: src/interface/Friends.tsx
 #: src/interface/navigation/channels/HomeSidebar.tsx
 msgid "Offline"
 msgstr "Offline"
@@ -3497,7 +3547,11 @@ msgid "Other login options"
 msgstr ""
 
 #: src/interface/Friends.tsx
-msgid "Outgoing"
+#~ msgid "Outgoing"
+#~ msgstr ""
+
+#: src/interface/Friends.tsx
+msgid "Outgoing friend request"
 msgstr ""
 
 #: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
@@ -3538,6 +3592,10 @@ msgstr "Passwort erfolgreich geändert."
 #: src/interface/Friends.tsx
 msgid "Pending"
 msgstr "Ausstehend"
+
+#: src/interface/Friends.tsx
+msgid "People you block won't be able to message you."
+msgstr ""
 
 #: components/app/interface/settings/ChannelSettings.tsx
 msgid "Permissions"
@@ -3811,6 +3869,10 @@ msgstr "Erhalte Benachrichtigungen während der Tab offen ist."
 msgid "Receive push notifications while the app is closed."
 msgstr "Erhalte Pushbenachrichtigungen während die App geschlossen ist."
 
+#: src/interface/Friends.tsx
+msgid "Received"
+msgstr ""
+
 #: src/interface/home/Timeline.tsx
 msgid "Recentes"
 msgstr ""
@@ -3887,6 +3949,10 @@ msgstr "Avatar entfernen"
 #: components/app/menus/UserContextMenu.tsx
 msgid "Remove friend"
 msgstr "Freund entfernen"
+
+#: src/interface/Friends.tsx
+msgid "Remove Friend"
+msgstr ""
 
 #: src/interface/channels/voice/SoundboardPanel.tsx
 msgid "Remove from favourites"
@@ -4150,6 +4216,7 @@ msgid "Screens"
 msgstr ""
 
 #: src/interface/channels/ChannelHeader.tsx
+#: src/interface/Friends.tsx
 msgid "Search"
 msgstr "Suche"
 
@@ -4259,6 +4326,7 @@ msgid "Sending..."
 msgstr "Sendet..."
 
 #: components/ui/components/features/messaging/elements/Container.tsx
+#: src/interface/Friends.tsx
 msgid "Sent"
 msgstr "Versendet"
 
@@ -5028,6 +5096,10 @@ msgstr ""
 
 #: components/app/interface/settings/user/notifications/Sounds.tsx
 msgid "Two notes: microphone and audio"
+msgstr ""
+
+#: src/interface/Friends.tsx
+msgid "Unblock"
 msgstr ""
 
 #: components/app/menus/UserContextMenu.tsx

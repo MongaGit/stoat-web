@@ -3171,6 +3171,10 @@ msgstr "Abra esta página no Chrome"
 msgid "Open this page in Safari"
 msgstr "Abra esta página no Safari"
 
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "or"
+msgstr "ou"
+
 #: components/modal/modals/ReportContent.tsx
 msgid "Other"
 msgstr "Outros"

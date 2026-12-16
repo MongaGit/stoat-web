@@ -3171,6 +3171,10 @@ msgstr ""
 msgid "Open this page in Safari"
 msgstr ""
 
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "or"
+msgstr ""
+
 #: components/modal/modals/ReportContent.tsx
 msgid "Other"
 msgstr "Annat"

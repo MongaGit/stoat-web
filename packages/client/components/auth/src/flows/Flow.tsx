@@ -57,6 +57,43 @@ export const FlowBase = styled("div", {
     "& > a > button": {
       width: "100%",
     },
+
+    "& .auth-sso": {
+      width: "100%",
+    },
+
+    "& .auth-sso-divider": {
+      display: "flex",
+      alignItems: "center",
+      gap: "12px",
+      width: "100%",
+      color: "var(--md-sys-color-on-surface-variant)",
+      fontSize: "0.85rem",
+    },
+
+    "& .auth-sso-divider::before, & .auth-sso-divider::after": {
+      content: '""',
+      flex: 1,
+      height: "1px",
+      background: "var(--md-sys-color-outline-variant)",
+    },
+
+    "& .auth-sso-google, & .auth-sso-other": {
+      width: "100%",
+    },
+
+    "& .auth-sso-google > button": {
+      width: "100%",
+      height: "54px",
+      gap: "12px",
+      borderRadius: "999px",
+      fontSize: "0.95rem",
+      fontWeight: 600,
+    },
+
+    "& .auth-sso-other > button": {
+      width: "100%",
+    },
   },
 });
 

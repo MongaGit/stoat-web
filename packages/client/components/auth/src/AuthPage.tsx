@@ -1,6 +1,7 @@
 import {
   createEffect,
   createMemo,
+  createResource,
   createSignal,
   JSX,
   on,
@@ -14,8 +15,6 @@ import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import { Titlebar } from "@revolt/app/interface/desktop/Titlebar";
-import { DOWNLOAD_RELEASES } from "@revolt/common";
-import { useInstance } from "@revolt/instance";
 import {
   ContextMenu,
   ContextMenuButton,
@@ -23,6 +22,9 @@ import {
 } from "@revolt/app/menus/ContextMenu";
 import { useClientLifecycle } from "@revolt/client";
 import { State } from "@revolt/client/Controller";
+import { fetchOidcInfo } from "@revolt/client/oidc";
+import { DOWNLOAD_RELEASES } from "@revolt/common";
+import { useInstance } from "@revolt/instance";
 import { useModals } from "@revolt/modal";
 import { A, useLocation } from "@revolt/routing";
 import { useState } from "@revolt/state";
@@ -307,6 +309,7 @@ export function AuthPage(props: { children: JSX.Element }) {
   const { openModal } = useModals();
 
   const isCreate = () => location.pathname.includes("/login/create");
+  const [oidc] = createResource(() => fetchOidcInfo(instance.apiUrl));
 
   const [typing, setTyping] = createSignal(false);
   const [pendingSubmits, setPendingSubmits] = createSignal(0);
@@ -539,25 +542,27 @@ export function AuthPage(props: { children: JSX.Element }) {
             </Brand>
 
             <AccountSwitch>
-              <Show
-                when={isCreate()}
-                fallback={
-                  <>
-                    <span>
-                      <Trans>New to Stoat?</Trans>
-                    </span>
-                    <A href="/login/create">
-                      <Trans>Create account</Trans>
-                    </A>
-                  </>
-                }
-              >
-                <span>
-                  <Trans>Already have an account?</Trans>
-                </span>
-                <A href="/login/auth">
-                  <Trans>Log in</Trans>
-                </A>
+              <Show when={!oidc()?.only || isCreate()}>
+                <Show
+                  when={isCreate()}
+                  fallback={
+                    <>
+                      <span>
+                        <Trans>New to Stoat?</Trans>
+                      </span>
+                      <A href="/login/create">
+                        <Trans>Create account</Trans>
+                      </A>
+                    </>
+                  }
+                >
+                  <span>
+                    <Trans>Already have an account?</Trans>
+                  </span>
+                  <A href="/login/auth">
+                    <Trans>Log in</Trans>
+                  </A>
+                </Show>
               </Show>
 
               <IconButton
@@ -667,22 +672,22 @@ export function AuthPage(props: { children: JSX.Element }) {
               </a>
             </nav>
             <Show when={instance.isStoat}>
-            <Socials aria-label="Social links">
-              <a
-                href="https://github.com/stoatchat"
-                target="_blank"
-                aria-label="GitHub"
-              >
-                <GitHub width={20} height={20} />
-              </a>
-              <a
-                href="https://bsky.app/profile/stoat.chat"
-                target="_blank"
-                aria-label="Bluesky"
-              >
-                <Bluesky width={20} height={20} />
-              </a>
-            </Socials>
+              <Socials aria-label="Social links">
+                <a
+                  href="https://github.com/stoatchat"
+                  target="_blank"
+                  aria-label="GitHub"
+                >
+                  <GitHub width={20} height={20} />
+                </a>
+                <a
+                  href="https://bsky.app/profile/stoat.chat"
+                  target="_blank"
+                  aria-label="Bluesky"
+                >
+                  <Bluesky width={20} height={20} />
+                </a>
+              </Socials>
             </Show>
           </Footer>
         </Content>

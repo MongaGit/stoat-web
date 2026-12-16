@@ -1158,6 +1158,10 @@ msgstr "Kontynuuj w przeglądarce"
 msgid "Continue to app"
 msgstr "Kontynuuj w aplikacji"
 
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Continue with Google"
+msgstr ""
+
 #: components/app/interface/settings/user/Language.tsx
 msgid "Contribute a language"
 msgstr "Pomóż w tłumaczeniu"
@@ -1259,6 +1263,10 @@ msgstr ""
 
 #: components/ui/components/design/ImageCropper.tsx
 msgid "Couldn't load this image."
+msgstr ""
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Couldn't log you in. Please try again."
 msgstr ""
 
 #: components/app/interface/settings/server/emojis/EmojiList.tsx
@@ -3167,6 +3175,10 @@ msgstr ""
 msgid "Other"
 msgstr "Inne"
 
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Other login options"
+msgstr ""
+
 #: src/interface/Friends.tsx
 msgid "Outgoing"
 msgstr ""
@@ -4295,6 +4307,10 @@ msgstr "Plik \"{0}\" ({fileSize}) przekracza maksymalny rozmiar pliku w postaci 
 msgid "The item was removed by moderators, and as such future applications are prohibited. Contact support for more information."
 msgstr ""
 
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "The login took too long. Please try again."
+msgstr ""
+
 #: components/i18n/errors.tsx
 msgid "The password is too short."
 msgstr "Podane hasło jest za krótkie."
@@ -4337,6 +4353,7 @@ msgstr ""
 msgid "This {0} is discoverable"
 msgstr ""
 
+#: components/auth/src/flows/FlowLogin.tsx
 #: components/client/Controller.ts
 msgid "This account is disabled."
 msgstr ""
@@ -4364,6 +4381,10 @@ msgstr "Ten kanał nie jest dostępny w Twoim regionie, dopóki nie przeanalizuj
 #: src/interface/channels/AgeGate.tsx
 msgid "This content is not available in your region."
 msgstr "Ta zawartość nie jest dostępna dla Twojego regionu."
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "This email is already linked to another login."
+msgstr ""
 
 #: components/i18n/errors.tsx
 msgid "This feature is currently disabled."
@@ -5176,6 +5197,10 @@ msgstr ""
 msgid "Your account and all of your data (including your messages and friends list) will be queued for deletion. A confirmation email will be sent - you can cancel this within 7 days by contacting support."
 msgstr "Twoje konto i wszystkie dane (włączając w to wiadomości i listę znajomych) pojawią się w kolejce do usunięcia. Zostanie wysłany e-mail potwierdzający - możesz anulować ten proces w ciągu 7 dni, kontaktując się ze wsparciem technicznym."
 
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Your account doesn't have access to Stoat yet. Ask an admin to add you."
+msgstr ""
+
 #: components/auth/src/flows/FlowVerify.tsx
 msgid "Your account has been verified!"
 msgstr "Twoje konto zostało zweryfikowane!"
@@ -5194,6 +5219,10 @@ msgstr "Zmiana discriminatora została tymczasowo zablokowana. Spróbuj późnie
 
 #: components/auth/src/flows/FlowCreate.tsx
 msgid "Your email stays private"
+msgstr ""
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Your login provider didn't confirm your email."
 msgstr ""
 
 #: components/i18n/errors.tsx

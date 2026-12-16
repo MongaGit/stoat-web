@@ -1,12 +1,21 @@
-import { Match, Show, Switch } from "solid-js";
+import {
+  Match,
+  Show,
+  Switch,
+  createResource,
+  createSignal,
+  onMount,
+} from "solid-js";
 
 import { Trans } from "@lingui/solid/macro";
 
 import { useClientLifecycle } from "@revolt/client";
 import { State, TransitionType } from "@revolt/client/Controller";
+import { fetchOidcInfo, startOidcLogin } from "@revolt/client/oidc";
 import { useError } from "@revolt/i18n";
+import { useInstance } from "@revolt/instance";
 import { useModals } from "@revolt/modal";
-import { A, Navigate } from "@revolt/routing";
+import { A, Navigate, useLocation, useNavigate } from "@revolt/routing";
 import { useState } from "@revolt/state";
 import { Button, Column, Row, Symbol, Text } from "@revolt/ui";
 
@@ -20,8 +29,68 @@ export default function FlowLogin() {
   const state = useState();
   const modals = useModals();
   const error = useError();
-  const { lifecycle, isLoggedIn, isError, login, selectUsername, logout } =
-    useClientLifecycle();
+  const instance = useInstance();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const {
+    lifecycle,
+    isLoggedIn,
+    isError,
+    login,
+    loginWithOidcTicket,
+    selectUsername,
+    logout,
+  } = useClientLifecycle();
+
+  const [oidc] = createResource(() => fetchOidcInfo(instance.apiUrl));
+  const [oidcError, setOidcError] = createSignal<string>();
+
+  // volta do login central: `?oidc_ticket=` ou `?oidc_error=`
+  onMount(async () => {
+    const params = new URLSearchParams(location.search);
+    const ticket = params.get("oidc_ticket");
+    const erro = params.get("oidc_error");
+    if (!ticket && !erro) return;
+
+    // tira o ticket da barra de endereço e do histórico
+    navigate(location.pathname, { replace: true });
+
+    if (erro) {
+      setOidcError(erro);
+    } else if (ticket) {
+      try {
+        await loginWithOidcTicket(ticket);
+      } catch {
+        setOidcError("expired");
+      }
+    }
+  });
+
+  /**
+   * Explain why the central login was refused
+   */
+  const oidcErrorText = () => {
+    switch (oidcError()) {
+      case "forbidden":
+        return (
+          <Trans>
+            Your account doesn't have access to Stoat yet. Ask an admin to add
+            you.
+          </Trans>
+        );
+      case "email_in_use":
+        return <Trans>This email is already linked to another login.</Trans>;
+      case "no_email":
+      case "email_unverified":
+        return <Trans>Your login provider didn't confirm your email.</Trans>;
+      case "disabled":
+        return <Trans>This account is disabled.</Trans>;
+      case "expired":
+        return <Trans>The login took too long. Please try again.</Trans>;
+      default:
+        return <Trans>Couldn't log you in. Please try again.</Trans>;
+    }
+  };
 
   /**
    * Log into account
@@ -59,24 +128,48 @@ export default function FlowLogin() {
             >
               <Trans>Welcome back</Trans>
             </FlowTitle>
-            <Form onSubmit={performLogin}>
-              <Fields fields={["email", "password"]} />
-              <Column gap="sm" align class="auth-help-links">
-                <A href="/login/reset">
-                  <Button variant="text">
-                    <Trans>Forgot password?</Trans>
-                  </Button>
-                </A>
-                <A href="/login/resend">
-                  <Button variant="text">
-                    <Trans>Resend verification</Trans>
-                  </Button>
-                </A>
+            <Show when={oidcError()}>
+              <Text class="label" size="large">
+                {oidcErrorText()}
+              </Text>
+            </Show>
+            <Show when={oidc()?.enabled}>
+              <Column gap="sm" align>
+                <Button
+                  size="md"
+                  onPress={() => startOidcLogin(instance.apiUrl)}
+                >
+                  <Symbol size={20}>login</Symbol>{" "}
+                  <Trans>Continue with Google</Trans>
+                </Button>
+                <Button
+                  variant="text"
+                  onPress={() => startOidcLogin(instance.apiUrl, "keycloak")}
+                >
+                  <Trans>Other login options</Trans>
+                </Button>
               </Column>
-              <Button type="submit" size="md">
-                <Trans>Log in</Trans>
-              </Button>
-            </Form>
+            </Show>
+            <Show when={oidc() && !oidc()!.only}>
+              <Form onSubmit={performLogin}>
+                <Fields fields={["email", "password"]} />
+                <Column gap="sm" align class="auth-help-links">
+                  <A href="/login/reset">
+                    <Button variant="text">
+                      <Trans>Forgot password?</Trans>
+                    </Button>
+                  </A>
+                  <A href="/login/resend">
+                    <Button variant="text">
+                      <Trans>Resend verification</Trans>
+                    </Button>
+                  </A>
+                </Column>
+                <Button type="submit" size="md">
+                  <Trans>Log in</Trans>
+                </Button>
+              </Form>
+            </Show>
           </>
         }
       >

@@ -1158,6 +1158,10 @@ msgstr "Continue in browser"
 msgid "Continue to app"
 msgstr "Continue to app"
 
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Continue with Google"
+msgstr "Continue with Google"
+
 #: components/app/interface/settings/user/Language.tsx
 msgid "Contribute a language"
 msgstr "Contribute a language"
@@ -1260,6 +1264,10 @@ msgstr "Couldn't fetch Stoat configuration from {hStr}."
 #: components/ui/components/design/ImageCropper.tsx
 msgid "Couldn't load this image."
 msgstr "Couldn't load this image."
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Couldn't log you in. Please try again."
+msgstr "Couldn't log you in. Please try again."
 
 #: components/app/interface/settings/server/emojis/EmojiList.tsx
 #: components/modal/modals/CreateBot.tsx
@@ -3167,6 +3175,10 @@ msgstr "Open this page in Safari"
 msgid "Other"
 msgstr "Other"
 
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Other login options"
+msgstr "Other login options"
+
 #: src/interface/Friends.tsx
 msgid "Outgoing"
 msgstr "Outgoing"
@@ -4295,6 +4307,10 @@ msgstr "The file \"{0}\" ({fileSize}) exceeds the maximum size limit of {maxSize
 msgid "The item was removed by moderators, and as such future applications are prohibited. Contact support for more information."
 msgstr "The item was removed by moderators, and as such future applications are prohibited. Contact support for more information."
 
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "The login took too long. Please try again."
+msgstr "The login took too long. Please try again."
+
 #: components/i18n/errors.tsx
 msgid "The password is too short."
 msgstr "The password is too short."
@@ -4337,6 +4353,7 @@ msgstr "These files are too large or over the limit: {0}"
 msgid "This {0} is discoverable"
 msgstr "This {0} is discoverable"
 
+#: components/auth/src/flows/FlowLogin.tsx
 #: components/client/Controller.ts
 msgid "This account is disabled."
 msgstr "This account is disabled."
@@ -4364,6 +4381,10 @@ msgstr "This channel is not available in your region while we review options on 
 #: src/interface/channels/AgeGate.tsx
 msgid "This content is not available in your region."
 msgstr "This content is not available in your region."
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "This email is already linked to another login."
+msgstr "This email is already linked to another login."
 
 #: components/i18n/errors.tsx
 msgid "This feature is currently disabled."
@@ -5176,6 +5197,10 @@ msgstr "Your {0} is under review"
 msgid "Your account and all of your data (including your messages and friends list) will be queued for deletion. A confirmation email will be sent - you can cancel this within 7 days by contacting support."
 msgstr "Your account and all of your data (including your messages and friends list) will be queued for deletion. A confirmation email will be sent - you can cancel this within 7 days by contacting support."
 
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Your account doesn't have access to Stoat yet. Ask an admin to add you."
+msgstr "Your account doesn't have access to Stoat yet. Ask an admin to add you."
+
 #: components/auth/src/flows/FlowVerify.tsx
 msgid "Your account has been verified!"
 msgstr "Your account has been verified!"
@@ -5195,6 +5220,10 @@ msgstr "Your discriminator change has been ratelimited, please try again later."
 #: components/auth/src/flows/FlowCreate.tsx
 msgid "Your email stays private"
 msgstr "Your email stays private"
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Your login provider didn't confirm your email."
+msgstr "Your login provider didn't confirm your email."
 
 #: components/i18n/errors.tsx
 msgid "Your message is too long, please remove some characters and try again."

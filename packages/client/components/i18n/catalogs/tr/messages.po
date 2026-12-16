@@ -1158,6 +1158,10 @@ msgstr "Tarayıcıda devam et"
 msgid "Continue to app"
 msgstr "Uygulamaya ilerle"
 
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Continue with Google"
+msgstr ""
+
 #: components/app/interface/settings/user/Language.tsx
 msgid "Contribute a language"
 msgstr "Bir dile katkıda bulun"
@@ -1260,6 +1264,10 @@ msgstr "{hStr} Adresinden Stoat yapılandırması alınamadı."
 #: components/ui/components/design/ImageCropper.tsx
 msgid "Couldn't load this image."
 msgstr "Bu resim yüklenemedi."
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Couldn't log you in. Please try again."
+msgstr ""
 
 #: components/app/interface/settings/server/emojis/EmojiList.tsx
 #: components/modal/modals/CreateBot.tsx
@@ -3167,6 +3175,10 @@ msgstr ""
 msgid "Other"
 msgstr "Diğer"
 
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Other login options"
+msgstr ""
+
 #: src/interface/Friends.tsx
 msgid "Outgoing"
 msgstr ""
@@ -4295,6 +4307,10 @@ msgstr "\"{0}\" adlı dosya ({fileSize}) maksimum dosya limiti olan {maxSizeForm
 msgid "The item was removed by moderators, and as such future applications are prohibited. Contact support for more information."
 msgstr "Bu gönderi moderatörler tarafından kaldırılmıştır; bu nedenle bundan sonra benzer başvurular yapılamayacaktır. Daha fazla bilgi için destek ekibiyle iletişime geçin."
 
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "The login took too long. Please try again."
+msgstr ""
+
 #: components/i18n/errors.tsx
 msgid "The password is too short."
 msgstr "Şifre çok kısa."
@@ -4337,6 +4353,7 @@ msgstr ""
 msgid "This {0} is discoverable"
 msgstr "Bu {0} keşfette"
 
+#: components/auth/src/flows/FlowLogin.tsx
 #: components/client/Controller.ts
 msgid "This account is disabled."
 msgstr ""
@@ -4364,6 +4381,10 @@ msgstr "Yasal uyumluluk konusundaki seçenekleri değerlendirirken, bu kanal bö
 #: src/interface/channels/AgeGate.tsx
 msgid "This content is not available in your region."
 msgstr "Bu içerik bölgenizde mevcut değil."
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "This email is already linked to another login."
+msgstr ""
 
 #: components/i18n/errors.tsx
 msgid "This feature is currently disabled."
@@ -5176,6 +5197,10 @@ msgstr "{0} incelenmektedir"
 msgid "Your account and all of your data (including your messages and friends list) will be queued for deletion. A confirmation email will be sent - you can cancel this within 7 days by contacting support."
 msgstr "Bütün verileriniz (mesaj ve arkadaş listesi dahil) ve hesabınız silinmeye ayarlandı. Onay için e-posta gönderilecek - bunu 7 gün içerisinde destek ekibimizle iletişime geçerek iptal edebilirsiniz."
 
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Your account doesn't have access to Stoat yet. Ask an admin to add you."
+msgstr ""
+
 #: components/auth/src/flows/FlowVerify.tsx
 msgid "Your account has been verified!"
 msgstr "Hesabınız doğrulandı!"
@@ -5195,6 +5220,10 @@ msgstr "İsim değiştirme hızınız kısıtlandı, lütfen daha sonra tekrar d
 #: components/auth/src/flows/FlowCreate.tsx
 msgid "Your email stays private"
 msgstr "E-posta adresiniz gizli kalır"
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Your login provider didn't confirm your email."
+msgstr ""
 
 #: components/i18n/errors.tsx
 msgid "Your message is too long, please remove some characters and try again."

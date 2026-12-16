@@ -1158,6 +1158,10 @@ msgstr "Lanjutkan di browser"
 msgid "Continue to app"
 msgstr "Lanjutkan ke aplikasi"
 
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Continue with Google"
+msgstr ""
+
 #: components/app/interface/settings/user/Language.tsx
 msgid "Contribute a language"
 msgstr "Kontribusikan bahasa"
@@ -1260,6 +1264,10 @@ msgstr "Tidak dapat mengambil konfigurasi Stoat dari {hStr}."
 #: components/ui/components/design/ImageCropper.tsx
 msgid "Couldn't load this image."
 msgstr "Tidak dapat memuat gambar ini."
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Couldn't log you in. Please try again."
+msgstr ""
 
 #: components/app/interface/settings/server/emojis/EmojiList.tsx
 #: components/modal/modals/CreateBot.tsx
@@ -3167,6 +3175,10 @@ msgstr ""
 msgid "Other"
 msgstr "Lainnya"
 
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Other login options"
+msgstr ""
+
 #: src/interface/Friends.tsx
 msgid "Outgoing"
 msgstr ""
@@ -4295,6 +4307,10 @@ msgstr "Berkas \"{0}\" ({fileSize}) melebihi batas ukuran maksimum {maxSizeForma
 msgid "The item was removed by moderators, and as such future applications are prohibited. Contact support for more information."
 msgstr "Item tersebut telah dihapus oleh moderator, dan oleh karena itu pengajuan di masa mendatang dilarang. Hubungi dukungan untuk informasi lebih lanjut."
 
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "The login took too long. Please try again."
+msgstr ""
+
 #: components/i18n/errors.tsx
 msgid "The password is too short."
 msgstr "Kata sandi terlalu singkat."
@@ -4337,6 +4353,7 @@ msgstr ""
 msgid "This {0} is discoverable"
 msgstr "{0} ini dapat dijelajahi"
 
+#: components/auth/src/flows/FlowLogin.tsx
 #: components/client/Controller.ts
 msgid "This account is disabled."
 msgstr ""
@@ -4364,6 +4381,10 @@ msgstr "Saluran ini tidak tersedia di wilayah kamu sementara kami meninjau opsi 
 #: src/interface/channels/AgeGate.tsx
 msgid "This content is not available in your region."
 msgstr "Konten ini tidak tersedia di wilayah kamu."
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "This email is already linked to another login."
+msgstr ""
 
 #: components/i18n/errors.tsx
 msgid "This feature is currently disabled."
@@ -5176,6 +5197,10 @@ msgstr "{0} Anda sedang ditinjau"
 msgid "Your account and all of your data (including your messages and friends list) will be queued for deletion. A confirmation email will be sent - you can cancel this within 7 days by contacting support."
 msgstr "Akun kamu dan seluruh data kamu (termasuk pesan dan daftar teman kamu) akan dimasukkan ke dalam antrean untuk dihapus. Email konfirmasi akan dikirimkan - kamu dapat membatalkan ini dalam waktu 7 hari dengan menghubungi dukungan."
 
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Your account doesn't have access to Stoat yet. Ask an admin to add you."
+msgstr ""
+
 #: components/auth/src/flows/FlowVerify.tsx
 msgid "Your account has been verified!"
 msgstr "Akun kamu telah diverifikasi!"
@@ -5195,6 +5220,10 @@ msgstr "Perubahan diskriminator kamu telah dibatasi, silahkan coba lagi nanti."
 #: components/auth/src/flows/FlowCreate.tsx
 msgid "Your email stays private"
 msgstr "Email Anda tetap dirahasiakan"
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Your login provider didn't confirm your email."
+msgstr ""
 
 #: components/i18n/errors.tsx
 msgid "Your message is too long, please remove some characters and try again."

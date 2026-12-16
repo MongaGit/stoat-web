@@ -1158,6 +1158,10 @@ msgstr "Im Browser fortfahren"
 msgid "Continue to app"
 msgstr "Weiter zur App"
 
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Continue with Google"
+msgstr ""
+
 #: components/app/interface/settings/user/Language.tsx
 msgid "Contribute a language"
 msgstr "Zur Übersetzung beitragen"
@@ -1259,6 +1263,10 @@ msgstr "Stoat Konfiguration konnte von {hStr} nicht geladen werden."
 
 #: components/ui/components/design/ImageCropper.tsx
 msgid "Couldn't load this image."
+msgstr ""
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Couldn't log you in. Please try again."
 msgstr ""
 
 #: components/app/interface/settings/server/emojis/EmojiList.tsx
@@ -3167,6 +3175,10 @@ msgstr ""
 msgid "Other"
 msgstr "Andere"
 
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Other login options"
+msgstr ""
+
 #: src/interface/Friends.tsx
 msgid "Outgoing"
 msgstr ""
@@ -4295,6 +4307,10 @@ msgstr "Die Datei \"{0}\" ({fileSize}) übersteigt die maximale Größe von {max
 msgid "The item was removed by moderators, and as such future applications are prohibited. Contact support for more information."
 msgstr ""
 
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "The login took too long. Please try again."
+msgstr ""
+
 #: components/i18n/errors.tsx
 msgid "The password is too short."
 msgstr "Das Passwort ist zu kurz."
@@ -4337,6 +4353,7 @@ msgstr ""
 msgid "This {0} is discoverable"
 msgstr ""
 
+#: components/auth/src/flows/FlowLogin.tsx
 #: components/client/Controller.ts
 msgid "This account is disabled."
 msgstr ""
@@ -4364,6 +4381,10 @@ msgstr "Während wir Optionen zur Einhaltung gesetzlicher Vorschriften prüfen, 
 #: src/interface/channels/AgeGate.tsx
 msgid "This content is not available in your region."
 msgstr "Dieser Inhalt ist in deiner Region nicht verfügbar."
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "This email is already linked to another login."
+msgstr ""
 
 #: components/i18n/errors.tsx
 msgid "This feature is currently disabled."
@@ -5176,6 +5197,10 @@ msgstr ""
 msgid "Your account and all of your data (including your messages and friends list) will be queued for deletion. A confirmation email will be sent - you can cancel this within 7 days by contacting support."
 msgstr "Dein Konto sowie alle deine Daten (einschließlich deiner Nachrichten und Freundesliste) werden zur Löschung vorgemerkt. Du erhältst eine Bestätigungsmail – du kannst den Vorgang innerhalb von 7 Tagen rückgängig machen, indem du den Support kontaktierst."
 
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Your account doesn't have access to Stoat yet. Ask an admin to add you."
+msgstr ""
+
 #: components/auth/src/flows/FlowVerify.tsx
 msgid "Your account has been verified!"
 msgstr "Dein Konto wurde verifiziert!"
@@ -5194,6 +5219,10 @@ msgstr "Deine Änderung des Discriminators wurde durch Rate-Limiting blockiert. 
 
 #: components/auth/src/flows/FlowCreate.tsx
 msgid "Your email stays private"
+msgstr ""
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Your login provider didn't confirm your email."
 msgstr ""
 
 #: components/i18n/errors.tsx

@@ -1173,6 +1173,10 @@ msgstr "Continuar en el navegador"
 msgid "Continue to app"
 msgstr "Continuar a la app"
 
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Continue with Google"
+msgstr ""
+
 #: components/app/interface/settings/user/Language.tsx
 msgid "Contribute a language"
 msgstr "Contribuir a un idioma"
@@ -1274,6 +1278,10 @@ msgstr ""
 
 #: components/ui/components/design/ImageCropper.tsx
 msgid "Couldn't load this image."
+msgstr ""
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Couldn't log you in. Please try again."
 msgstr ""
 
 #: components/app/interface/settings/server/emojis/EmojiList.tsx
@@ -3183,6 +3191,10 @@ msgstr ""
 msgid "Other"
 msgstr ""
 
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Other login options"
+msgstr ""
+
 #: src/interface/Friends.tsx
 msgid "Outgoing"
 msgstr ""
@@ -4311,6 +4323,10 @@ msgstr ""
 msgid "The item was removed by moderators, and as such future applications are prohibited. Contact support for more information."
 msgstr ""
 
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "The login took too long. Please try again."
+msgstr ""
+
 #: components/i18n/errors.tsx
 msgid "The password is too short."
 msgstr ""
@@ -4353,6 +4369,7 @@ msgstr ""
 msgid "This {0} is discoverable"
 msgstr ""
 
+#: components/auth/src/flows/FlowLogin.tsx
 #: components/client/Controller.ts
 msgid "This account is disabled."
 msgstr ""
@@ -4379,6 +4396,10 @@ msgstr ""
 
 #: src/interface/channels/AgeGate.tsx
 msgid "This content is not available in your region."
+msgstr ""
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "This email is already linked to another login."
 msgstr ""
 
 #: components/i18n/errors.tsx
@@ -5192,6 +5213,10 @@ msgstr ""
 msgid "Your account and all of your data (including your messages and friends list) will be queued for deletion. A confirmation email will be sent - you can cancel this within 7 days by contacting support."
 msgstr ""
 
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Your account doesn't have access to Stoat yet. Ask an admin to add you."
+msgstr ""
+
 #: components/auth/src/flows/FlowVerify.tsx
 msgid "Your account has been verified!"
 msgstr "¡Tu cuenta ha sido verificada!"
@@ -5210,6 +5235,10 @@ msgstr ""
 
 #: components/auth/src/flows/FlowCreate.tsx
 msgid "Your email stays private"
+msgstr ""
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Your login provider didn't confirm your email."
 msgstr ""
 
 #: components/i18n/errors.tsx

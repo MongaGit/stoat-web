@@ -13,6 +13,7 @@ import { useSnackbar } from "@revolt/ui";
 
 import Instance from "../instance/Instance";
 import { killServiceWorkerSubscription } from "./NotificationsController";
+import { endOidcSession, exchangeOidcTicket } from "./oidc";
 
 export enum State {
   Ready = "Ready",
@@ -601,6 +602,28 @@ export default class ClientController {
     return true;
   };
 
+  /**
+   * Login with a ticket from the central login (OIDC)
+   * @param ticket Ticket from `?oidc_ticket=`
+   */
+  loginWithOidcTicket = async (ticket: string) => {
+    const session = await exchangeOidcTicket(this.instance.apiUrl, ticket);
+
+    const createdSession = {
+      _id: session._id,
+      token: session.token,
+      userId: session.user_id,
+      valid: false,
+    };
+
+    this.state.auth.addSession(createdSession);
+    this.lifecycle.transition({
+      type: TransitionType.LoginUncached,
+      session: createdSession,
+    });
+    return true;
+  };
+
   selectUsername = async (username: string) => {
     await this.instance.client.api.post("/onboard/complete", {
       username,
@@ -654,12 +677,14 @@ export default class ClientController {
   };
 
   logout = () => {
+    const userId = this.state.auth.getSession()?.userId;
     this.state.settings.resetNotificationsState();
     killServiceWorkerSubscription(this.instance.client, true);
     this.state.auth.removeSession();
     this.lifecycle.transition({
       type: TransitionType.Logout,
     });
+    void endOidcSession(this.instance.apiUrl, userId);
   };
 
   dispose() {

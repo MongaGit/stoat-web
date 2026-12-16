@@ -50,7 +50,7 @@ export function MessageComposition(props: Props) {
   const state = useState();
   const { t } = useLingui();
   const client = useClient();
-  const { limits } = useInstance();
+  const { limits, gifboxApiKey } = useInstance();
   const { layout } = useDevice();
   const { showError } = useModals();
 
@@ -452,7 +452,9 @@ export function MessageComposition(props: Props) {
                   <>
                     <Show
                       when={
-                        !canSend() && props.channel.havePermission("SendEmbeds")
+                        !canSend() &&
+                        !!gifboxApiKey &&
+                        props.channel.havePermission("SendEmbeds")
                       }
                     >
                       <MessageBox.InlineIcon>

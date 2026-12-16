@@ -18,6 +18,7 @@ import { cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import { useDevice } from "@revolt/common";
+import { useInstance } from "@revolt/instance";
 import { TabGroup } from "@revolt/ui/components/design";
 
 import { EmojiPicker } from "./EmojiPicker";
@@ -117,6 +118,7 @@ function Picker(
   },
 ) {
   const device = useDevice();
+  const instance = useInstance();
 
   const [floating, setFloating] = createSignal<HTMLDivElement>();
   const [fixed, setFixed] = createSignal(device.layout() === "phone");
@@ -175,8 +177,11 @@ function Picker(
           pages={{
             gif: {
               title: "GIFs",
+              // Monga: sem chave do Gifbox não há GIFs (o modo de sessão só
+              // aceita contas do stoat.chat), então a aba some
               hidden:
-                props.channel && !props.channel?.havePermission("SendEmbeds"),
+                !instance.gifboxApiKey ||
+                (props.channel && !props.channel?.havePermission("SendEmbeds")),
               children: () => <GifPicker />,
             },
             emoji: {

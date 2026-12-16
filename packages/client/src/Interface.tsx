@@ -24,7 +24,6 @@ import {
   useBeforeLeave,
   useLocation,
 } from "@revolt/routing";
-import { useVoice } from "@revolt/rtc";
 import { useState } from "@revolt/state";
 import { LAYOUT_SECTIONS } from "@revolt/state/stores/Layout";
 import { LoadingScreen, useSnackbar } from "@revolt/ui";
@@ -40,7 +39,6 @@ import { pendingUpdate } from "./serviceWorkerInterface";
  */
 const Interface = (props: { children: JSX.Element }) => {
   const state = useState();
-  const voice = useVoice();
   const client = useClient();
   const snackbar = useSnackbar();
 
@@ -147,21 +145,6 @@ const Interface = (props: { children: JSX.Element }) => {
                 ) {
                   openModal({ type: "quick_switch" });
                 }
-              }}
-            />
-            {/* Mudo / surdo de qualquer tela, como no Discord. So agem
-                com chamada ativa; fora dela nao fazem nada. */}
-            <Keybind
-              keybind={KeybindAction.VOICE_TOGGLE_MUTE}
-              onPressed={() => {
-                if (voice.channel() && voice.speakingPermission)
-                  void voice.toggleMute();
-              }}
-            />
-            <Keybind
-              keybind={KeybindAction.VOICE_TOGGLE_DEAFEN}
-              onPressed={() => {
-                if (voice.channel()) void voice.toggleDeafen();
               }}
             />
             <Layout

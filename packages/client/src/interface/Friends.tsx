@@ -511,6 +511,7 @@ const body = cva({
 const Inner = styled("div", {
   base: {
     maxWidth: "860px",
+    marginInline: "auto",
     paddingBlock: "var(--gap-lg)",
     paddingInline: "var(--gap-xl, 24px)",
     _phone: { paddingInline: "var(--gap-md)" },

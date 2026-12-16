@@ -6,7 +6,7 @@
  * nenhuma tela precisa ser reconstruída só porque saiu um lançamento.
  */
 export const DOWNLOAD_RELEASES =
-  "https://github.com/PoBruno/stoat-for-desktop/releases";
+  "https://github.com/MongaGit/stoat-desktop/releases";
 
 export const DOWNLOAD_WINDOWS = `${DOWNLOAD_RELEASES}/latest/download/stoat-setup.exe`;
 

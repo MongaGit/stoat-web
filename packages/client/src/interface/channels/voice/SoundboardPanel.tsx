@@ -9,7 +9,7 @@ import {
 } from "solid-js";
 
 import { Plural, Trans, useLingui } from "@lingui/solid/macro";
-import { Server, Sound } from "stoat.js";
+import { Server, Sound } from "@stoat/lib";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";

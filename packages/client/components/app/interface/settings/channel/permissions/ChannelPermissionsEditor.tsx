@@ -6,7 +6,7 @@ import {
   Channel,
   DEFAULT_PERMISSION_DIRECT_MESSAGE,
   Server,
-} from "stoat.js";
+} from "@stoat/lib";
 import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
@@ -28,6 +28,11 @@ type Props = (
     reset: () => void;
   };
   saveLabel?: string;
+
+  /**
+   * Show the permissions without allowing any changes
+   */
+  readOnly?: boolean;
 };
 
 type Context = API.Channel["channel_type"] | "Server";
@@ -564,6 +569,7 @@ export function ChannelPermissionsEditor(props: Props) {
                     setValue((v) => [v[0] ^ BigInt(entry.value), v[1]])
                   }
                   havePermission={
+                    !props.readOnly &&
                     (props.context.permission & entry.value) === entry.value
                   }
                 />
@@ -597,6 +603,7 @@ export function ChannelPermissionsEditor(props: Props) {
                     setValue([allow, deny]);
                   }}
                   havePermission={
+                    !props.readOnly &&
                     (props.context.permission & entry.value) === entry.value
                   }
                 />
@@ -606,32 +613,34 @@ export function ChannelPermissionsEditor(props: Props) {
         )}
       </For>
 
-      <StickyPanel>
-        <ActionRow>
-          <Button
-            isDisabled={!hasChanges() || savePending()}
-            variant="text"
-            size="sm"
-            onPress={reset}
-          >
-            Reset
-          </Button>
-          <Button
-            isDisabled={
-              !hasChanges() ||
-              savePending() ||
-              (props.additionalActions?.isDirty() &&
-                !props.additionalActions.canSave())
-            }
-            size="sm"
-            onPress={save}
-          >
-            {savePending()
-              ? t`Saving…`
-              : (props.saveLabel ?? t`Save permissions`)}
-          </Button>
-        </ActionRow>
-      </StickyPanel>
+      <Show when={!props.readOnly}>
+        <StickyPanel>
+          <ActionRow>
+            <Button
+              isDisabled={!hasChanges() || savePending()}
+              variant="text"
+              size="sm"
+              onPress={reset}
+            >
+              Reset
+            </Button>
+            <Button
+              isDisabled={
+                !hasChanges() ||
+                savePending() ||
+                (props.additionalActions?.isDirty() &&
+                  !props.additionalActions.canSave())
+              }
+              size="sm"
+              onPress={save}
+            >
+              {savePending()
+                ? t`Saving…`
+                : (props.saveLabel ?? t`Save permissions`)}
+            </Button>
+          </ActionRow>
+        </StickyPanel>
+      </Show>
     </div>
   );
 }

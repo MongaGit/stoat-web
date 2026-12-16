@@ -1,5 +1,3 @@
-﻿import { JSX } from "solid-js";
-import { TrackReference } from "solid-livekit-components";
 import {
   API,
   Bot,
@@ -22,7 +20,9 @@ import {
   File as StoatFile,
   User,
   WebsiteEmbed,
-} from "stoat.js";
+} from "@stoat/lib";
+import { JSX } from "solid-js";
+import { TrackReference } from "solid-livekit-components";
 
 import type { SettingsConfigurations } from "@revolt/app";
 import { CategoryData } from "@revolt/app/menus/CategoryContextMenu";
@@ -437,4 +437,11 @@ export type Modals =
     }
   | {
       type: "quick_switch";
+    }
+  | {
+      type: "avatar_radius";
+    }
+  | {
+      type: "view_as_role";
+      server: Server;
     };

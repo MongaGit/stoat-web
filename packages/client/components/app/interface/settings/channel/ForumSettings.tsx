@@ -1,7 +1,7 @@
 import { For, Show, createMemo, createSignal } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
-import { Channel } from "stoat.js";
+import { Channel } from "@stoat/lib";
 import { styled } from "styled-system/jsx";
 
 import { useModals } from "@revolt/modal";

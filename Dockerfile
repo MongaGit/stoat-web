@@ -20,11 +20,10 @@ COPY patches/ patches/
 # Install dependencies
 RUN pnpm install --frozen-lockfile
 
-# Build sub-dependencies (stoat-api, stoat.js, livekit-components, lingui plugins, panda css etc)
-# stoat-api goes first: stoat.js imports its generated types, and without them
-# its tsc fails with "Cannot find module 'stoat-api'".
+# Build sub-dependencies (stoat-api, livekit-components, lingui plugins, panda css etc)
+# stoat-api is our fork (workspace package): the app imports its generated
+# types, so it has to be built before anything else.
 RUN pnpm --filter stoat-api build && \
-  pnpm --filter stoat.js build && \
   pnpm --filter solid-livekit-components build && \
   pnpm --filter client exec lingui compile --typescript && \
   pnpm --filter client exec node scripts/copyAssets.mjs && \
@@ -41,6 +40,7 @@ ENV VITE_DEV_WS_URL=__VITE_WS_URL__
 ENV VITE_DEV_MEDIA_URL=__VITE_MEDIA_URL__
 ENV VITE_DEV_PROXY_URL=__VITE_PROXY_URL__
 ENV VITE_DEV_GIFBOX_URL=__VITE_GIFBOX_URL__
+ENV VITE_GIFBOX_API_KEY=__VITE_GIFBOX_API_KEY__
 ENV VITE_RNNOISE_WORKLET_CDN_URL=__VITE_RNNOISE_WORKLET_CDN_URL__
 
 ARG BASE_PATH=/

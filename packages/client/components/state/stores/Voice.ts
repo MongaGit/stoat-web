@@ -112,6 +112,14 @@ export function gainForVolumePosition(position: number): number {
   return position <= 1 ? position * position : position;
 }
 
+/**
+ * How the microphone decides when to send audio
+ */
+export type InputMode = "voice_activity" | "push_to_talk";
+
+/** Valid input modes */
+const InputModes: InputMode[] = ["voice_activity", "push_to_talk"];
+
 export interface TypeVoice {
   preferredAudioInputDevice?: string;
   preferredAudioOutputDevice?: string;
@@ -156,6 +164,8 @@ export interface TypeVoice {
 
   /** O que a chamada mostra acima da barra de controles */
   callView: CallView;
+  inputMode: InputMode;
+  pushToTalkReleaseDelay: number;
 
   userVolumes: Record<string, number>;
   userMutes: Record<string, boolean>;
@@ -168,6 +178,7 @@ export interface TypeVoice {
 
   /** Playback volume for soundboard clips, 0 to 1 */
   soundboardVolume: number;
+  joinOnDoubleClick: boolean;
 }
 
 /**
@@ -209,12 +220,15 @@ export class Voice extends AbstractStore<"voice", TypeVoice> {
       callFilmstrip: "bottom",
       callShowPeople: false,
       callView: "people",
+      inputMode: "voice_activity",
+      pushToTalkReleaseDelay: 200,
       userVolumes: {},
       userMutes: {},
       screenShareVolumes: {},
       screenShareMutes: {},
       soundboardFavourites: [],
       soundboardVolume: 0.7,
+      joinOnDoubleClick: true,
     };
   }
 
@@ -330,6 +344,18 @@ export class Voice extends AbstractStore<"voice", TypeVoice> {
       data.micOn = input.micOn;
     }
 
+    if (input.inputMode && InputModes.includes(input.inputMode)) {
+      data.inputMode = input.inputMode;
+    }
+
+    if (
+      typeof input.pushToTalkReleaseDelay === "number" &&
+      input.pushToTalkReleaseDelay >= 0 &&
+      input.pushToTalkReleaseDelay <= 2000
+    ) {
+      data.pushToTalkReleaseDelay = input.pushToTalkReleaseDelay;
+    }
+
     if (typeof input.userVolumes === "object") {
       Object.entries(input.userVolumes)
         .filter(
@@ -362,6 +388,10 @@ export class Voice extends AbstractStore<"voice", TypeVoice> {
           ([userId, muted]) => typeof userId === "string" && muted === true,
         )
         .forEach(([k, v]) => (data.screenShareMutes[k] = v));
+    }
+
+    if (typeof input.joinOnDoubleClick === "boolean") {
+      data.joinOnDoubleClick = input.joinOnDoubleClick;
     }
 
     return data;
@@ -755,5 +785,47 @@ export class Voice extends AbstractStore<"voice", TypeVoice> {
 
   set soundboardVolume(value: number) {
     this.set("soundboardVolume", Math.min(1, Math.max(0, value)));
+  }
+
+  /**
+   * Set whether double-clicking a voice channel joins it
+   */
+  set joinOnDoubleClick(value: boolean) {
+    this.set("joinOnDoubleClick", value);
+  }
+
+  /**
+   * Get whether double-clicking a voice channel joins it
+   */
+  get joinOnDoubleClick(): boolean {
+    return this.get().joinOnDoubleClick;
+  }
+
+  /**
+   * Set input mode
+   */
+  set inputMode(value: InputMode) {
+    this.set("inputMode", value);
+  }
+
+  /**
+   * Get input mode
+   */
+  get inputMode(): InputMode {
+    return this.get().inputMode;
+  }
+
+  /**
+   * Set how long to keep sending audio after letting go of push to talk, in ms
+   */
+  set pushToTalkReleaseDelay(value: number) {
+    this.set("pushToTalkReleaseDelay", value);
+  }
+
+  /**
+   * Get how long to keep sending audio after letting go of push to talk, in ms
+   */
+  get pushToTalkReleaseDelay(): number {
+    return this.get().pushToTalkReleaseDelay;
   }
 }

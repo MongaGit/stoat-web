@@ -11,7 +11,7 @@ import {
 import { Portal } from "solid-js/web";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
-import { Channel, Server, User } from "stoat.js";
+import { Channel, Server, User } from "@stoat/lib";
 import { css, cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
@@ -132,6 +132,10 @@ export const ServerList = (props: Props) => {
   const homeNotifications = createMemo(() => {
     return client().users.filter((user) => user.relationship === "Incoming")
       .length;
+  });
+
+  const showUnreadConversations = createMemo(() => {
+    return state.settings.getValue("accessibility:show_unread_conversations");
   });
 
   // Ref for floating menu
@@ -283,6 +287,7 @@ export const ServerList = (props: Props) => {
           }}
         >
           <Avatar
+            shape="circle"
             size={42}
             fallback={<Symbol fill>home</Symbol>}
             holepunch={homeNotifications() ? "top-right" : undefined}
@@ -319,45 +324,47 @@ export const ServerList = (props: Props) => {
           </a>
           <UserMenu anchor={menuButton} />
         </Tooltip>
-        <For each={props.unreadConversations.slice(0, 9)}>
-          {(conversation) => (
-            <Tooltip placement="right" content={conversation.displayName}>
-              <a
-                class={entryContainer()}
-                use:floating={props.menuGenerator(conversation)}
-                href={`/channel/${conversation.id}`}
-              >
-                <Avatar
-                  size={42}
-                  // TODO: fix this
-                  src={conversation.iconURL}
-                  holepunch={conversation.unread ? "top-right" : "none"}
-                  overlay={
-                    <>
-                      <Show when={conversation.unread}>
-                        <Unreads.Graphic
-                          count={conversation.mentions?.size ?? 0}
-                          unread
-                        />
-                      </Show>
-                    </>
-                  }
-                  fallback={
-                    conversation.name ?? conversation.recipient?.username
-                  }
-                  interactive
-                />
-              </a>
-            </Tooltip>
-          )}
-        </For>
-        <Show when={props.unreadConversations.length > 9}>
-          <a class={entryContainer()} href={`/`}>
-            <Avatar
-              size={42}
-              fallback={<>+{props.unreadConversations.length - 9}</>}
-            />
-          </a>
+        <Show when={showUnreadConversations()}>
+          <For each={props.unreadConversations.slice(0, 9)}>
+            {(conversation) => (
+              <Tooltip placement="right" content={conversation.displayName}>
+                <a
+                  class={entryContainer()}
+                  use:floating={props.menuGenerator(conversation)}
+                  href={`/channel/${conversation.id}`}
+                >
+                  <Avatar
+                    size={42}
+                    // TODO: fix this
+                    src={conversation.iconURL}
+                    holepunch={conversation.unread ? "top-right" : "none"}
+                    overlay={
+                      <>
+                        <Show when={conversation.unread}>
+                          <Unreads.Graphic
+                            count={conversation.mentions?.size ?? 0}
+                            unread
+                          />
+                        </Show>
+                      </>
+                    }
+                    fallback={
+                      conversation.name ?? conversation.recipient?.username
+                    }
+                    interactive
+                  />
+                </a>
+              </Tooltip>
+            )}
+          </For>
+          <Show when={props.unreadConversations.length > 9}>
+            <a class={entryContainer()} href={`/`}>
+              <Avatar
+                size={42}
+                fallback={<>+{props.unreadConversations.length - 9}</>}
+              />
+            </a>
+          </Show>
         </Show>
         <LineDivider />
         <div ref={rail}>
@@ -411,6 +418,7 @@ export const ServerList = (props: Props) => {
                         size={42}
                         src={(item() as { server: Server }).server.iconURL}
                         fallback={(item() as { server: Server }).server.name}
+                        shape="circle"
                       />
                     )}
                   </Match>
@@ -418,6 +426,7 @@ export const ServerList = (props: Props) => {
                     {(item) => (
                       <Avatar
                         size={42}
+                        shape="circle"
                         fallback={
                           <FolderPreview
                             servers={(item() as { servers: Server[] }).servers}
@@ -440,7 +449,7 @@ export const ServerList = (props: Props) => {
             class={entryContainer()}
             onClick={() => props.onCreateOrJoinServer()}
           >
-            <Avatar size={42} fallback={<Symbol>add</Symbol>} />
+            <Avatar size={42} fallback={<Symbol>add</Symbol>} shape="circle" />
           </a>
         </Tooltip>
         <Show when={instance.isStoat}>
@@ -449,7 +458,11 @@ export const ServerList = (props: Props) => {
               href={state.layout.getLastActiveDiscoverPath()}
               class={entryContainer()}
             >
-              <Avatar size={42} fallback={<Symbol fill>explore</Symbol>} />
+              <Avatar
+                size={42}
+                fallback={<Symbol fill>explore</Symbol>}
+                shape="circle"
+              />
             </a>
           </Tooltip>
         </Show>
@@ -465,6 +478,7 @@ export const ServerList = (props: Props) => {
           <Avatar
             size={42}
             fallback={<Symbol fill>settings</Symbol>}
+            shape="circle"
             interactive
           />
         </a>
@@ -502,7 +516,7 @@ function ServerEntry(props: {
         <Column>
           <Text class="label" size="large">
             {props.server.name}
-          </Text>{" "}
+          </Text>
           <Show when={state.notifications.isMuted(props.server)}>
             <Text class="label" size="small">
               <Show
@@ -557,6 +571,7 @@ function ServerEntry(props: {
           <Avatar
             size={42}
             src={props.server.iconURL}
+            shape="circle"
             holepunch={
               mentions()
                 ? props.server.voiceStatus !== "none"
@@ -682,6 +697,7 @@ function FolderEntry(props: {
             <Avatar
               size={42}
               holepunch={collapsed() && mentions() ? "top-right" : "none"}
+              shape="circle"
               overlay={
                 <Show when={collapsed() && mentions()}>
                   <Unreads.Graphic count={mentions()} unread />
@@ -817,7 +833,12 @@ function FolderPreview(props: { servers: Server[]; colour?: string }) {
     >
       <For each={props.servers.slice(0, 4)}>
         {(server) => (
-          <Avatar size={size()} src={server.iconURL} fallback={server.name} />
+          <Avatar
+            shape="circle"
+            size={size()}
+            src={server.iconURL}
+            fallback={server.name}
+          />
         )}
       </For>
     </FolderPreviewBase>

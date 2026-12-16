@@ -1,4 +1,4 @@
-import { Show, createMemo } from "solid-js";
+import { createMemo, Show } from "solid-js";
 import {
   TrackLoop,
   TrackReference,
@@ -47,10 +47,10 @@ export function VoiceCallCardPiP() {
 
     return (
       track.source === Track.Source.ScreenShare ||
-      !useIsMuted({
+      !useIsMuted(() => ({
         participant: track.participant,
         source: Track.Source.Camera,
-      })()
+      }))()
     );
   };
 
@@ -73,13 +73,13 @@ export function VoiceCallCardPiP() {
 function ConnectedUser() {
   const participant = useEnsureParticipant();
 
-  const isMuted = useIsMuted({
-    participant,
+  const isMuted = useIsMuted(() => ({
+    participant: participant(),
     source: Track.Source.Microphone,
-  });
+  }));
 
   const isSpeaking = useIsSpeaking(participant);
-  const user = useUser(participant.identity);
+  const user = useUser(participant().identity);
 
   return (
     <UserIcon speaking={isSpeaking()}>
@@ -119,7 +119,7 @@ function MiniVideo() {
         "object-fit": "cover",
         overflow: "hidden",
       }}
-      trackRef={track as TrackReference}
+      trackRef={track() as TrackReference}
       manageSubscription={true}
     />
   );

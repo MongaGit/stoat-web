@@ -11,7 +11,7 @@ import {
 } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
-import { Server } from "stoat.js";
+import { Server } from "@stoat/lib";
 
 import { useClient } from "@revolt/client";
 import { useError } from "@revolt/i18n";

@@ -1,4 +1,4 @@
-import { Client, ForumPost } from "stoat.js";
+import { Client, ForumPost } from "@stoat/lib";
 
 /**
  * Quantos posts pedir por canal.

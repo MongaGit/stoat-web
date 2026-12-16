@@ -55,6 +55,16 @@ msgstr ""
 msgid "{0, plural, one {# blocked message} other {# blocked messages}}"
 msgstr "{0} 件のブロックしたメッセージ"
 
+#. placeholder {0}: hidden()
+#: src/interface/navigation/channels/ViewAsBanner.tsx
+msgid "{0, plural, one {# channel you can't access isn't included, so this may not be a full picture} other {# channels you can't access aren't included, so this may not be a full picture}}"
+msgstr ""
+
+#. placeholder {0}: props.channel.recipientIds.size
+#: src/interface/channels/text/MemberSidebar.tsx
+msgid "{0, plural, one {# member} other {# members}}"
+msgstr ""
+
 #. placeholder {0}: mentions()
 #: components/ui/components/features/navigation/UnreadCallout.tsx
 msgid "{0, plural, one {# new mention} other {# new mentions}}"
@@ -321,6 +331,10 @@ msgstr "1 人が反応しました"
 msgid "12 hours"
 msgstr "12時間"
 
+#: components/modal/modals/AddFriend.tsx
+msgid "1234"
+msgstr ""
+
 #: components/app/interface/settings/user/Language.tsx
 msgid "24 hours"
 msgstr "24時間"
@@ -352,6 +366,9 @@ msgstr ""
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Able to speak in voice call"
 msgstr "通話で喋れるようになります"
+
+#~ msgid "About"
+#~ msgstr "概要"
 
 #: components/modal/modals/SignOutSessions.tsx
 msgid "Accept"
@@ -443,6 +460,9 @@ msgstr "管理者パネル"
 msgid "Advanced"
 msgstr "詳細設定"
 
+#~ msgid "Affects all roles and users"
+#~ msgstr "全てのロールとユーザーに影響します"
+
 #: src/interface/channels/forum/ForumChannel.tsx
 #: src/interface/channels/voice/SoundboardPanel.tsx
 #: src/interface/Friends.tsx
@@ -461,6 +481,10 @@ msgstr ""
 #: components/ui/components/design/LoadingScreen.tsx
 msgid "All Systems Operational"
 msgstr "システム正常稼働中"
+
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Allow keybinds in other apps"
+msgstr ""
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Allow members to change name and avatar per-message"
@@ -486,13 +510,26 @@ msgstr "既にフレンドになっています。"
 msgid "Already have an account?"
 msgstr "アカウントをお持ちですか？"
 
-#: components/markdown/plugins/customEmoji.tsx
-msgid "Alt+Click to yoink"
+#. placeholder {0}: conflicts() .map((action) => label(action)) .join(", ")
+#: components/app/interface/settings/user/keybinds/KeybindRow.tsx
+msgid "Also used by {0}"
 msgstr ""
+
+#: components/markdown/plugins/customEmoji.tsx
+msgid "Alt+Click to favourite"
+msgstr ""
+
+#: components/markdown/plugins/customEmoji.tsx
+#~ msgid "Alt+Click to yoink"
+#~ msgstr ""
 
 #: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
 msgid "Always Ask for Screen Share Quality"
 msgstr "常に画面共有の画質を確認する"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Always show Send Message button"
+msgstr ""
 
 #: components/app/interface/settings/user/Language.tsx
 msgid "American (MM/DD/YYYY)"
@@ -515,6 +552,10 @@ msgstr "エラーが発生しました。"
 #: components/i18n/errors.tsx
 msgid "An internal error occurred. ({0})"
 msgstr "サーバー内部でエラーが発生しました ({0})"
+
+#: src/Interface.tsx
+msgid "An update was downloaded and is ready to install."
+msgstr ""
 
 #: components/app/interface/settings/InstallInstructions.tsx
 msgid "Android"
@@ -751,8 +792,16 @@ msgid "button"
 msgstr ""
 
 #: components/modal/modals/CreateBot.tsx
+#~ msgid "By creating this bot, you agree to the <0>Acceptable Use Policy</0>."
+#~ msgstr "ボットを作成することで、あなたは<0>コミュニティガイドライン</0>に同意したことになります。"
+
+#: components/modal/modals/CreateBot.tsx
 msgid "By creating this bot, you agree to the <0>Community Guidelines</0>."
 msgstr ""
+
+#: components/modal/modals/CreateServer.tsx
+#~ msgid "By creating this server, you agree to the <0>Acceptable Use Policy</0>."
+#~ msgstr "サーバーを作成することで、あなたは<0>コミュニティガイドライン</0>に同意したことになります。"
 
 #: components/modal/modals/CreateServer.tsx
 msgid "By creating this server, you agree to the <0>Community Guidelines</0>."
@@ -780,9 +829,11 @@ msgstr ""
 
 #: components/auth/src/flows/FlowLogin.tsx
 #: components/modal/modals/AddBot.tsx
+#: components/modal/modals/AvatarRadius.tsx
 #: components/modal/modals/BanMember.tsx
 #: components/modal/modals/BanNonMember.tsx
 #: components/modal/modals/Confirmar.tsx
+#: components/modal/modals/CreateInvite.tsx
 #: components/modal/modals/CropProcess.tsx
 #: components/modal/modals/DeleteBot.tsx
 #: components/modal/modals/DeleteCategory.tsx
@@ -812,6 +863,7 @@ msgstr ""
 #: components/modal/modals/SignOutSessions.tsx
 #: components/modal/modals/TimeoutMember.tsx
 #: components/modal/modals/TransferGroup.tsx
+#: components/modal/modals/ViewAsRole.tsx
 #: src/interface/channels/forum/ForumPostView.tsx
 #: src/interface/channels/forum/ForumThread.tsx
 msgid "Cancel"
@@ -902,6 +954,10 @@ msgstr "自分のアバターを変更できます"
 msgid "Change own nickname"
 msgstr "自分のニックネームを変更できます"
 
+#: src/interface/navigation/channels/ViewAsBanner.tsx
+msgid "Change roles"
+msgstr ""
+
 #: components/app/interface/settings/user/bots/ViewBot.tsx
 msgid "Change this bot's username"
 msgstr "このBotのユーザー名を変更"
@@ -947,6 +1003,11 @@ msgstr "チャンネルの低速モード"
 msgid "Channels"
 msgstr "チャンネル"
 
+#: components/app/interface/settings/user/keybinds/Keybinds.tsx
+msgid "Chat"
+msgstr ""
+
+#: components/app/interface/settings/user/Accessibility.tsx
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Chat Input"
 msgstr "チャット入力"
@@ -959,6 +1020,9 @@ msgstr ""
 #: components/auth/src/flows/FlowCheck.tsx
 msgid "Check your email"
 msgstr "メールを確認してください"
+
+#~ msgid "Check your mail!"
+#~ msgstr "メールをご確認ください!"
 
 #: components/app/interface/desktop/linhaDeAtualizacao.tsx
 msgid "Checking for updates…"
@@ -980,9 +1044,17 @@ msgstr "ユーザー名を入力"
 msgid "Choose an account"
 msgstr ""
 
+#: components/modal/modals/AvatarRadius.tsx
+msgid "Choose radius"
+msgstr ""
+
 #: components/modal/modals/Onboarding.tsx
 msgid "Choose username"
 msgstr "ユーザー名を入力"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Circular"
+msgstr ""
 
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "Clear status"
@@ -993,7 +1065,7 @@ msgid "Click on the items below to learn more about different changes!"
 msgstr "各項目をクリックして、変更点の詳細を確認しましょう!"
 
 #: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
-msgid "Click the star on gifs to stash them here."
+msgid "Click the star on GIFs to stash them here."
 msgstr ""
 
 #: components/ui/components/features/profiles/ProfileBanner.tsx
@@ -1007,6 +1079,10 @@ msgstr "クリックして説明の全文を表示"
 #: components/ui/components/utils/Spoiler.tsx
 msgid "Click to show spoiler"
 msgstr "クリックしてスポイラーを解除"
+
+#: components/app/interface/settings/user/_AccountCard.tsx
+msgid "Click to update to the latest version"
+msgstr ""
 
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Client Settings"
@@ -1072,6 +1148,10 @@ msgstr ""
 #: src/interface/channels/forum/ForumPostView.tsx
 msgid "Collapse"
 msgstr ""
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
+#~ msgid "Collapse call window"
+#~ msgstr "通話ウィンドウを折りたたむ"
 
 #: src/interface/channels/forum/ForumPostView.tsx
 msgid "Collapse post"
@@ -1190,6 +1270,9 @@ msgstr "チャンネルIDをコピー"
 msgid "Copy file"
 msgstr "ファイルをコピー"
 
+#~ msgid "Copy file link"
+#~ msgstr "ファイルリンクをコピー"
+
 #: components/app/interface/settings/user/bots/ViewBot.tsx
 msgid "Copy ID"
 msgstr "IDをコピー"
@@ -1214,6 +1297,10 @@ msgstr "招待リンクをコピー"
 #: components/app/menus/MessageContextMenu.tsx
 msgid "Copy link to file"
 msgstr "ファイルのリンクをコピー"
+
+#: components/app/menus/shared/GifboxContextMenu.tsx
+msgid "Copy link to GIF"
+msgstr ""
 
 #: components/app/menus/MessageContextMenu.tsx
 msgid "Copy message ID"
@@ -1274,6 +1361,7 @@ msgstr ""
 #: components/modal/modals/CreateCategory.tsx
 #: components/modal/modals/CreateChannel.tsx
 #: components/modal/modals/CreateGroup.tsx
+#: components/modal/modals/CreateInvite.tsx
 #: components/modal/modals/CreateRole.tsx
 #: components/modal/modals/CreateServer.tsx
 #: components/modal/modals/CreateWebhook.tsx
@@ -1283,6 +1371,13 @@ msgstr "作成"
 #: components/app/interface/settings/server/invites/ListServerInvites.tsx
 msgid "Create a channel before inviting others!"
 msgstr "メンバーを招待する前に、まずはチャンネルを作りましょう!"
+
+#~ msgid "Create a group"
+#~ msgstr "グループの作成"
+
+#: src/interface/Home.tsx
+#~ msgid "Create a group or server"
+#~ msgstr "グループかサーバーを作成"
 
 #: components/modal/modals/CreateBot.tsx
 msgid "Create a new bot"
@@ -1297,6 +1392,9 @@ msgstr "カテゴリーを作成"
 msgid "Create a new group"
 msgstr "グループを作成"
 
+#~ msgid "Create a new role"
+#~ msgstr "新しくロールを作成する"
+
 #: components/modal/modals/CreateWebhook.tsx
 msgid "Create a webhook"
 msgstr "ウェブフックを作成"
@@ -1305,6 +1403,9 @@ msgstr "ウェブフックを作成"
 #: components/auth/src/flows/FlowCreate.tsx
 msgid "Create account"
 msgstr "アカウントを作成"
+
+#~ msgid "Create an account"
+#~ msgstr "アカウントを作成"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Create and edit server roles"
@@ -1420,6 +1521,10 @@ msgstr "現在のパスワード"
 msgid "Current Session"
 msgstr "現在のセッション"
 
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Custom"
+msgstr ""
+
 #: components/ui/components/design/ColourPicker.tsx
 msgid "Custom colour"
 msgstr "カスタムカラー"
@@ -1480,6 +1585,9 @@ msgstr ""
 #: components/ui/components/features/messaging/composition/picker/EmojiPicker.tsx
 msgid "Default"
 msgstr "デフォルト"
+
+#~ msgid "Default Permissions"
+#~ msgstr "デフォルトの権限"
 
 #: components/app/interface/settings/channel/ForumSettings.tsx
 msgid "Default sorting"
@@ -1675,6 +1783,10 @@ msgstr "メッセージを削除しない"
 msgid "Don't notify others that you've left"
 msgstr "退出を他の人に通知しない"
 
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Don't play GIFs automatically"
+msgstr ""
+
 #: src/AndroidNag.tsx
 msgid "Don't show this again"
 msgstr "今後表示しない"
@@ -1694,6 +1806,10 @@ msgstr "Stoatに寄付した"
 #: components/modal/modals/MFARecovery.tsx
 msgid "Done"
 msgstr "完了"
+
+#: components/app/interface/settings/user/voice/VoiceChannelOptions.tsx
+msgid "Double-click a voice channel in the channel list to join it straight away."
+msgstr ""
 
 #: components/auth/src/AppUpsell.tsx
 msgid "Download for desktop"
@@ -1813,7 +1929,7 @@ msgid "Email"
 msgstr "メールアドレス"
 
 #: components/app/interface/settings/user/Accessibility.tsx
-msgid "Embeded Gif's will only play when the mouse hovers over them."
+msgid "Embedded GIFs will only play when the mouse hovers over them or in the image modal."
 msgstr ""
 
 #: components/app/interface/settings/server/emojis/EmojiList.tsx
@@ -1936,6 +2052,14 @@ msgstr ""
 msgid "Expand post"
 msgstr ""
 
+#: components/modal/modals/CreateInvite.tsx
+msgid "Expire After"
+msgstr ""
+
+#: components/app/interface/settings/server/invites/ListServerInvites.tsx
+msgid "Expires"
+msgstr ""
+
 #: components/modal/modals/LinkWarning.tsx
 msgid "External links can be dangerous!"
 msgstr "外部リンクは危険な場合があります!"
@@ -1974,7 +2098,7 @@ msgstr ""
 
 #: components/app/menus/MessageContextMenu.tsx
 #: components/ui/components/utils/GifEmbed.tsx
-msgid "Favourite Gif"
+msgid "Favourite GIF"
 msgstr ""
 
 #: components/ui/components/features/messaging/composition/picker/EmojiPicker.tsx
@@ -1996,6 +2120,9 @@ msgstr "ファイルサイズは{0}未満にしてください"
 #: src/interface/Home.tsx
 msgid "Find a community based on your hobbies or interests."
 msgstr "自分にぴったりなコミュニティを探してみましょう。"
+
+#~ msgid "Find your com<0/>munity,<1/>connect with the world."
+#~ msgstr "あなたの居場所<0/>を探そう、<1/>世界と繋がろう。"
 
 #: components/ui/components/features/profiles/ProfileStatus.tsx
 #: src/interface/channels/text/MemberSidebar.tsx
@@ -2119,6 +2246,10 @@ msgstr "Android版Stoatを手に入れて、いつでもどこでも友達とつ
 msgid "Get the desktop app for Windows, macOS and Linux and keep your conversations one click away."
 msgstr "Windows、macOS、Linux向けのデスクトップアプリを手に入れて、会話にワンクリックでアクセスしましょう。"
 
+#: components/app/menus/shared/GifboxContextMenu.tsx
+msgid "Gifbox Admin Panel"
+msgstr ""
+
 #: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
 msgid "Gifbox is our own GIF service, so you can keep sharing GIFs right here on Stoat."
 msgstr "GifboxはStoat独自のGIFサービスです。Stoatの中で、これまでどおりGIFを共有できます。"
@@ -2158,6 +2289,9 @@ msgstr "ユーザー名はアカウント設定で変更できます"
 #: src/interface/Home.tsx
 msgid "Go to the Stoat Lounge"
 msgstr "Stoat Loungeを開く"
+
+#~ msgid "Go to the testers server"
+#~ msgstr "テスターサーバーに移動する"
 
 #: components/modal/modals/Onboarding.tsx
 msgid "Good"
@@ -2205,6 +2339,9 @@ msgstr ""
 msgid "Hear other people and see their video"
 msgstr "他の参加者の声を聞いたり、ビデオを表示できるようになります"
 
+#~ msgid "Hello!"
+#~ msgstr "ようこそ！"
+
 #: components/auth/src/AuthPage.tsx
 msgid "Help"
 msgstr "ヘルプ"
@@ -2221,9 +2358,18 @@ msgstr "Stoatの翻訳に協力した"
 msgid "Here is your invite code:"
 msgstr ""
 
+#. placeholder {0}: link()
+#: components/modal/modals/CreateInvite.tsx
+#~ msgid "Here is your new invite code: <0>{0}</0>"
+#~ msgstr "招待リンクを発行しました<0>{0}</0>"
+
 #: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
 msgid "Hide others"
 msgstr ""
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
+#~ msgid "Hide Others"
+#~ msgstr ""
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
 msgid "Hide people without video"
@@ -2274,6 +2420,10 @@ msgstr "IDをクリップボードにコピーしました"
 msgid "Idle"
 msgstr "離席中"
 
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "If disabled, the Send Message button will only appear on mobile"
+msgstr ""
+
 #: components/modal/modals/ReportContent.tsx
 msgid "Illegal hacking or cracking"
 msgstr "違法なハッキング"
@@ -2288,6 +2438,14 @@ msgstr "それまでの間、Google PlayからStoatをインストールして�
 
 #: src/interface/Friends.tsx
 msgid "Incoming"
+msgstr ""
+
+#: components/app/interface/settings/user/keybinds/Keybinds.tsx
+msgid "Input mode"
+msgstr ""
+
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Input Mode"
 msgstr ""
 
 #: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
@@ -2311,6 +2469,10 @@ msgstr ""
 msgid "Install"
 msgstr ""
 
+#: src/Interface.tsx
+msgid "Install update"
+msgstr ""
+
 #: components/app/interface/settings/InstallInstructions.tsx
 msgid "Installing Stoat only takes a few taps. We'll guide you through it."
 msgstr ""
@@ -2330,6 +2492,10 @@ msgstr "UIフォント"
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "Invisible"
 msgstr "オンライン状態を隠す"
+
+#: src/interface/Home.tsx
+#~ msgid "Invite all of your friends, some cool bots, and throw a big party."
+#~ msgstr "たくさんのフレンドと素敵なボットを招待して盛大なパーティを開きましょう。"
 
 #: components/app/interface/settings/user/bots/ViewBot.tsx
 msgid "Invite Bot"
@@ -2399,10 +2565,18 @@ msgstr "Stoatラウンジに参加"
 msgid "Join the voice channel"
 msgstr "ボイスチャンネルに参加"
 
+#: components/app/interface/settings/user/voice/VoiceChannelOptions.tsx
+msgid "Join voice channels with a double click"
+msgstr ""
+
 #: components/ui/components/features/messaging/elements/Invite.tsx
 #: components/ui/components/features/profiles/ProfileJoined.tsx
 msgid "Joined"
 msgstr "参加済み"
+
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Jump to latest messages"
+msgstr ""
 
 #: components/ui/components/features/messaging/bars/JumpToBottom.tsx
 msgid "Jump to present"
@@ -2415,6 +2589,10 @@ msgstr "既読にする"
 #: components/modal/modals/ChannelToggleMature.tsx
 msgid "Keep as is"
 msgstr "変更しない"
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Keybinds"
+msgstr ""
 
 #: components/modal/modals/KickMember.tsx
 msgid "Kick"
@@ -2569,10 +2747,21 @@ msgstr ""
 msgid "Locked"
 msgstr ""
 
+#: components/app/interface/settings/server/roles/ServerRoleOverview.tsx
+msgid "Locked role"
+msgstr ""
+
 #: components/auth/src/AuthPage.tsx
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Log in"
 msgstr "ログイン"
+
+#~ msgid "Log In"
+#~ msgstr "ログイン"
+
+#: components/auth/src/flows/FlowLogin.tsx
+#~ msgid "Log in again"
+#~ msgstr "再ログイン"
 
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Log in to pick up right where you left off."
@@ -2594,6 +2783,9 @@ msgstr "他のデバイスからログアウト"
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Logging you in…"
 msgstr "ログイン中…"
+
+#~ msgid "Login"
+#~ msgstr "ログイン"
 
 #: components/app/interface/settings/user/Sessions.tsx
 msgid "Logs you out of all sessions except this device."
@@ -2681,6 +2873,10 @@ msgstr "未読にする"
 msgid "Mark folder as read"
 msgstr ""
 
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Mark server as read"
+msgstr ""
+
 #: components/modal/modals/ChannelToggleMature.tsx
 msgid "Mark this channel as mature?"
 msgstr "このチャンネルを成人向けとしてマークしますか？"
@@ -2688,6 +2884,14 @@ msgstr "このチャンネルを成人向けとしてマークしますか？"
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Masquerade"
 msgstr "マスカレード"
+
+#: components/modal/modals/CreateInvite.tsx
+msgid "Max Uses"
+msgstr ""
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
+#~ msgid "Maximize call window"
+#~ msgstr "通話ウィンドウを最大化"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 #: components/app/interface/settings/ServerSettings.tsx
@@ -2749,6 +2953,14 @@ msgstr "メッセージが読み込まれていません、クリックすると
 #: components/app/interface/settings/user/notifications/Sounds.tsx
 msgid "Message received"
 msgstr ""
+
+#: components/app/interface/settings/user/notifications/Sounds.tsx
+#~ msgid "Message Received"
+#~ msgstr "メッセージ受信時"
+
+#: components/app/interface/settings/user/notifications/Sounds.tsx
+#~ msgid "Message Sent"
+#~ msgstr "メッセージ送信時"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Message Size"
@@ -2900,6 +3112,10 @@ msgstr "自分のボット"
 msgid "Name"
 msgstr "名前"
 
+#: components/app/interface/settings/user/keybinds/Keybinds.tsx
+msgid "Navigation"
+msgstr ""
+
 #: src/interface/home/Timeline.tsx
 msgid "Nenhum canal de fórum por aqui ainda."
 msgstr ""
@@ -2911,6 +3127,11 @@ msgstr ""
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Neutral"
 msgstr "ニュートラル"
+
+#: components/app/interface/settings/server/invites/ListServerInvites.tsx
+#: components/modal/modals/CreateInvite.tsx
+msgid "Never"
+msgstr ""
 
 #: src/interface/channels/forum/ForumChannel.tsx
 msgid "New"
@@ -2967,6 +3188,14 @@ msgstr "新着メッセージ"
 msgid "Newest"
 msgstr ""
 
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Next channel"
+msgstr ""
+
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Next server"
+msgstr ""
+
 #: components/modal/modals/ServerIdentity.tsx
 msgid "Nickname"
 msgstr "ニックネーム"
@@ -2994,6 +3223,10 @@ msgstr ""
 #: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
 msgid "No GIFs found"
 msgstr "GIFが見つかりませんでした"
+
+#: components/modal/modals/CreateInvite.tsx
+msgid "No limit"
+msgstr ""
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsOverview.tsx
 msgid "No permissions set yet"
@@ -3045,6 +3278,22 @@ msgstr "ノーマル"
 msgid "Not of minimum age to use the platform"
 msgstr "このプラットフォームを使用できる最低年齢に達していない"
 
+#: components/app/interface/settings/user/keybinds/KeybindRow.tsx
+msgid "not set"
+msgstr ""
+
+#: components/app/interface/settings/user/keybinds/KeybindRow.tsx
+msgid "Not set"
+msgstr ""
+
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Not set, pick a key in Keybinds"
+msgstr ""
+
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Not set, your mic stays off until you pick a key in Keybinds"
+msgstr ""
+
 #: src/interface/channels/voice/musicbox/VolumeMusicBox.tsx
 msgid "Nothing is playing right now."
 msgstr ""
@@ -3061,6 +3310,7 @@ msgstr ""
 msgid "Nothing to share here."
 msgstr ""
 
+#: components/app/interface/settings/user/Accessibility.tsx
 #: components/app/interface/settings/UserSettings.tsx
 #: components/app/menus/ServerContextMenu.tsx
 #: components/app/menus/shared/NotificationContextMenu.tsx
@@ -3138,9 +3388,13 @@ msgstr "オンライン"
 msgid "Only mentions will notify you"
 msgstr "あなたへのメンションのみ通知されます"
 
-#: components/app/interface/settings/user/Accessibility.tsx
-msgid "Only play GIFs when mouse hovers over"
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Only send audio while you hold a key down"
 msgstr ""
+
+#: components/instance/index.tsx
+#~ msgid "Oops, something went wrong! {e}"
+#~ msgstr "問題が発生しました。{e}"
 
 #: components/modal/modals/Invite.tsx
 msgid "Open"
@@ -3159,9 +3413,17 @@ msgstr "チャンネルの編集"
 msgid "Open file"
 msgstr "ファイルを開く"
 
+#: components/app/menus/shared/GifboxContextMenu.tsx
+msgid "Open in Gifbox"
+msgstr ""
+
 #: components/app/menus/ServerContextMenu.tsx
 msgid "Open server settings"
 msgstr "サーバー設定"
+
+#: src/interface/Home.tsx
+#~ msgid "Open settings"
+#~ msgstr "設定を開く"
 
 #: components/app/interface/settings/InstallInstructions.tsx
 msgid "Open this page in Chrome"
@@ -3285,9 +3547,21 @@ msgstr ""
 msgid "Please confirm this action using the selected method."
 msgstr "選択された方法でこの活動を確認してください。"
 
+#: components/modal/modals/AddFriend.tsx
+msgid "Please enter a username and a 4-digit tag."
+msgstr ""
+
+#: components/modal/modals/AddFriend.tsx
+msgid "Please enter a username."
+msgstr ""
+
 #: components/auth/src/flows/Form.tsx
 msgid "Please enter your email."
 msgstr "メールアドレスを入力してください。"
+
+#: components/i18n/errors.tsx
+#~ msgid "Please log in again."
+#~ msgstr "もう一度ログインしてください。"
 
 #: components/modal/modals/MFARecovery.tsx
 msgid "Please save these to a safe location."
@@ -3317,6 +3591,14 @@ msgstr ""
 msgid "Powered by RNNoise"
 msgstr ""
 
+#: components/app/interface/settings/user/keybinds/KeybindRow.tsx
+msgid "Press a key, Escape to cancel or Backspace to clear"
+msgstr ""
+
+#: components/app/interface/settings/user/keybinds/KeybindRow.tsx
+msgid "Press a key…"
+msgstr ""
+
 #: components/app/interface/settings/InstallInstructions.tsx
 msgid "Press the"
 msgstr ""
@@ -3326,8 +3608,16 @@ msgstr ""
 msgid "Preview"
 msgstr "プレビュー"
 
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Previous channel"
+msgstr ""
+
 #: components/modal/modals/QuickSwitch.tsx
 msgid "PREVIOUS CHANNELS"
+msgstr ""
+
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Previous server"
 msgstr ""
 
 #: components/app/interface/settings/UserSettings.tsx
@@ -3338,6 +3628,9 @@ msgstr "プライバシー"
 #: components/auth/src/flows/FlowCreate.tsx
 msgid "Privacy policy"
 msgstr "プライバシーポリシー"
+
+#~ msgid "Privacy Policy"
+#~ msgstr "プライバシーポリシー"
 
 #: components/markdown/plugins/anchors.tsx
 msgid "Private Channel"
@@ -3356,6 +3649,10 @@ msgstr "プロフィール"
 msgid "Profile Bio"
 msgstr "自己紹介"
 
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Profile Picture shape"
+msgstr ""
+
 #: components/modal/modals/ReportContent.tsx
 msgid "Promotes harm"
 msgstr "有害な行為の助長"
@@ -3371,6 +3668,31 @@ msgstr "メールアドレス、またはパスワードが間違っています
 
 #: components/modal/modals/CreateForumPost.tsx
 msgid "Publish"
+msgstr ""
+
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Push to mute"
+msgstr ""
+
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Push to talk"
+msgstr ""
+
+#: components/app/interface/settings/user/keybinds/Keybinds.tsx
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Push to Talk"
+msgstr ""
+
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Push to talk only works while Stoat is focused until you allow Accessibility access"
+msgstr ""
+
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Push to Talk Release Delay"
+msgstr ""
+
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Quick switcher"
 msgstr ""
 
 #: src/interface/channels/forum/MarkdownComposer.tsx
@@ -3461,6 +3783,13 @@ msgstr "リカバリーコード"
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Reduced"
 msgstr "弱め"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Reduced Motion"
+msgstr ""
+
+#~ msgid "Register"
+#~ msgstr "登録"
 
 #: components/modal/modals/AddBot.tsx
 msgid "Registered since <0/>"
@@ -3580,6 +3909,10 @@ msgstr "への返信:"
 msgid "Report"
 msgstr "報告"
 
+#: components/app/menus/shared/GifboxContextMenu.tsx
+msgid "Report GIF"
+msgstr ""
+
 #: components/app/menus/MessageContextMenu.tsx
 msgid "Report message"
 msgstr "メッセージを報告"
@@ -3627,6 +3960,11 @@ msgstr "パスワードをリセット"
 msgid "Reset Recovery Codes"
 msgstr "リカバリーコードをリセット"
 
+#. placeholder {0}: defaultSequence(props.action).length ? formatSequence(defaultSequence(props.action), isMac) : t`not set`
+#: components/app/interface/settings/user/keybinds/KeybindRow.tsx
+msgid "Reset to {0}"
+msgstr ""
+
 #: components/app/interface/settings/user/bots/ViewBot.tsx
 msgid "Reset Token"
 msgstr "トークンをリセット"
@@ -3638,6 +3976,11 @@ msgstr "脆弱性を報告した"
 #: components/app/interface/desktop/Titlebar.tsx
 msgid "Restart and update"
 msgstr ""
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardActions.tsx
+#: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
+#~ msgid "Restore call window"
+#~ msgstr ""
 
 #: components/app/menus/DraftMessageContextMenu.tsx
 msgid "Retry sending"
@@ -3681,6 +4024,10 @@ msgstr "ロール"
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsOverview.tsx
 msgid "Roles with No Overrides"
 msgstr "上書きのないロール"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Rounded"
+msgstr ""
 
 #: components/app/interface/settings/channel/Overview.tsx
 #: components/app/interface/settings/channel/webhooks/ViewWebhook.tsx
@@ -3795,6 +4142,10 @@ msgstr "マイクを変更"
 #: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
 msgid "Select audio output"
 msgstr "スピーカーを変更"
+
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Select input mode"
+msgstr ""
 
 #: components/modal/modals/CreateGroup.tsx
 msgid "Select members to add"
@@ -3971,9 +4322,17 @@ msgstr "通話でカメラや画面を共有"
 msgid "Share screen"
 msgstr "画面を共有"
 
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Sharp"
+msgstr ""
+
 #: components/app/interface/settings/user/Native.tsx
 msgid "Show corrections and suggestions as you type."
 msgstr ""
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
+#~ msgid "Show Others"
+#~ msgstr "他の参加者を表示"
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
 msgid "Show others at the bottom"
@@ -3984,12 +4343,22 @@ msgid "Show people without video"
 msgstr ""
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-msgid "Show send message button"
-msgstr "送信ボタンを表示する"
+#~ msgid "Show send message button"
+#~ msgstr "送信ボタンを表示する"
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardActions.tsx
 msgid "Show the border on my screen"
 msgstr ""
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Show unread conversations in server list"
+msgstr ""
+
+#~ msgid "Sign into Stoat"
+#~ msgstr ""
+
+#~ msgid "Sign Up"
+#~ msgstr "登録"
 
 #: components/app/interface/channels/text/Message.tsx
 msgid "Silent"
@@ -4140,6 +4509,9 @@ msgstr "デスクトップ版Stoat"
 msgid "Stoat Founder"
 msgstr "Stoat創設者"
 
+#~ msgid "Stoat is one of the best ways to stay connected with your friends and community, anywhere, anytime."
+#~ msgstr ""
+
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 msgid "Stoat rocks!"
 msgstr "Stoat最高！"
@@ -4179,6 +4551,18 @@ msgstr ""
 #: components/ui/components/features/voice/callCard/VoiceCallCardActions.tsx
 msgid "Stop sharing"
 msgstr "共有を停止"
+
+#: src/interface/navigation/channels/ViewAsBanner.tsx
+msgid "Stop viewing"
+msgstr ""
+
+#: components/app/interface/settings/user/notifications/Sounds.tsx
+#~ msgid "Stream End"
+#~ msgstr ""
+
+#: components/app/interface/settings/user/notifications/Sounds.tsx
+#~ msgid "Stream Start"
+#~ msgstr ""
 
 #: src/interface/channels/forum/MarkdownComposer.tsx
 msgid "Strikethrough"
@@ -4236,6 +4620,10 @@ msgstr "システム"
 msgid "System message channels"
 msgstr ""
 
+#: components/modal/modals/AddFriend.tsx
+msgid "Tag"
+msgstr ""
+
 #: components/app/interface/settings/channel/ForumSettings.tsx
 #: components/modal/modals/CreateForumPost.tsx
 msgid "Tags"
@@ -4277,6 +4665,9 @@ msgstr "ロールの順位が低いメンバーのサーバー利用を一時的
 #: components/auth/src/AuthPage.tsx
 msgid "Terms"
 msgstr ""
+
+#~ msgid "Terms of Service"
+#~ msgstr "利用規約"
 
 #: components/modal/modals/CreateChannel.tsx
 msgid "Text Channel"
@@ -4333,6 +4724,10 @@ msgstr "このサーバーはすでにディスカバリーに掲載されてい
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
 msgid "The soundboard is only available in servers"
+msgstr ""
+
+#: components/modal/modals/AddFriend.tsx
+msgid "The tag must be exactly 4 digits."
 msgstr ""
 
 #: components/i18n/errors.tsx
@@ -4443,6 +4838,14 @@ msgstr "このパスワードは過去に情報漏えいで流出したことが
 msgid "This post is locked. No new comments."
 msgstr ""
 
+#: src/interface/channels/text/TextChannel.tsx
+msgid "This role can't read the message history in this channel."
+msgstr ""
+
+#: src/interface/ServerHome.tsx
+msgid "This role can't see any channels."
+msgstr ""
+
 #: components/app/interface/settings/server/Overview.tsx
 msgid "This server is about..."
 msgstr "このサーバーについて..."
@@ -4514,8 +4917,16 @@ msgstr ""
 msgid "Todas as versões publicadas, incluindo as anteriores."
 msgstr ""
 
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Toggle deafen"
+msgstr ""
+
 #: src/interface/common/CommonHeader.tsx
 msgid "Toggle main sidebar"
+msgstr ""
+
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Toggle mute"
 msgstr ""
 
 #: components/app/interface/settings/user/bots/ViewBot.tsx
@@ -4596,7 +5007,7 @@ msgstr ""
 
 #: components/app/menus/MessageContextMenu.tsx
 #: components/ui/components/utils/GifEmbed.tsx
-msgid "Unfavourite Gif"
+msgid "Unfavourite GIF"
 msgstr ""
 
 #: components/ui/components/design/LoadingScreen.tsx
@@ -4672,6 +5083,14 @@ msgstr "迷惑な宣伝やスパム"
 msgid "Until I turn it back on"
 msgstr "オンに戻すまで"
 
+#: components/app/interface/settings/user/_AccountCard.tsx
+msgid "Update available"
+msgstr ""
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Update available, click to reload"
+msgstr ""
+
 #: src/interface/home/AppDesktop.tsx
 msgid "Update ready"
 msgstr ""
@@ -4703,6 +5122,10 @@ msgstr ""
 #: src/interface/channels/forum/ForumChannel.tsx
 #: src/interface/channels/forum/ForumThread.tsx
 msgid "Upvote"
+msgstr ""
+
+#: components/modal/modals/AvatarRadius.tsx
+msgid "Use"
 msgstr ""
 
 #: components/modal/modals/JoinServer.tsx
@@ -4746,6 +5169,10 @@ msgstr ""
 msgid "User Joined"
 msgstr ""
 
+#: components/app/interface/settings/user/notifications/Sounds.tsx
+#~ msgid "User Joined Call"
+#~ msgstr "ユーザーが通話に参加"
+
 #: components/app/interface/settings/server/Overview.tsx
 msgid "User Kicked"
 msgstr ""
@@ -4753,6 +5180,10 @@ msgstr ""
 #: components/app/interface/settings/server/Overview.tsx
 msgid "User Left"
 msgstr ""
+
+#: components/app/interface/settings/user/notifications/Sounds.tsx
+#~ msgid "User Left Call"
+#~ msgstr "ユーザーが通話から退出"
 
 #: components/app/interface/settings/ServerSettings.tsx
 msgid "User Management"
@@ -4770,6 +5201,10 @@ msgstr "ユーザー設定"
 msgid "User's profile has inappropriate content"
 msgstr ""
 
+#: components/modal/modals/AddFriend.tsx
+msgid "username"
+msgstr ""
+
 #: components/app/interface/settings/user/Account.tsx
 #: components/auth/src/flows/Form.tsx
 #: components/modal/modals/AddFriend.tsx
@@ -4781,8 +5216,8 @@ msgid "Username"
 msgstr "ユーザー名"
 
 #: components/modal/modals/AddFriend.tsx
-msgid "username#1234"
-msgstr ""
+#~ msgid "username#1234"
+#~ msgstr ""
 
 #: components/modal/modals/ChannelToggleMature.tsx
 msgid "Users will be asked to confirm their age before joining this channel."
@@ -4794,6 +5229,10 @@ msgstr ""
 
 #: components/modal/modals/ChannelToggleMature.tsx
 msgid "Users will no longer be asked to confirm their age before joining this channel.<0/> Please ensure the content is appropriate for all ages."
+msgstr ""
+
+#: components/app/interface/settings/server/invites/ListServerInvites.tsx
+msgid "Uses"
 msgstr ""
 
 #: src/interface/home/Timeline.tsx
@@ -4828,6 +5267,10 @@ msgstr "バージョン:"
 msgid "Video"
 msgstr "動画"
 
+#: components/modal/modals/ViewAsRole.tsx
+msgid "View"
+msgstr ""
+
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "View Channel"
 msgstr "チャンネルを見る"
@@ -4844,6 +5287,9 @@ msgstr ""
 msgid "View members"
 msgstr "メンバーを表示"
 
+#~ msgid "View older updates"
+#~ msgstr "過去のアップデートを見る"
+
 #: src/interface/channels/ChannelHeader.tsx
 msgid "View pinned messages"
 msgstr ""
@@ -4852,8 +5298,26 @@ msgstr ""
 msgid "View Recovery Codes"
 msgstr "リカバリコードを表示"
 
+#: components/modal/modals/ViewAsRole.tsx
+msgid "View server as"
+msgstr ""
+
+#: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
+#: components/app/interface/settings/server/roles/ServerRoleOverview.tsx
+msgid "View server as role"
+msgstr ""
+
 #: components/ui/components/design/LoadingScreen.tsx
 msgid "View status page"
+msgstr ""
+
+#. placeholder {0}: names()
+#: src/interface/navigation/channels/ViewAsBanner.tsx
+msgid "Viewing as {0}"
+msgstr ""
+
+#: src/interface/navigation/channels/ViewAsBanner.tsx
+msgid "Viewing as no roles"
 msgstr ""
 
 #: components/ui/components/features/messaging/bars/JumpToBottom.tsx
@@ -4869,6 +5333,7 @@ msgid "Você já está usando o aplicativo para computador. Os links abaixo serv
 msgstr ""
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
+#: components/app/interface/settings/user/keybinds/Keybinds.tsx
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Voice"
 msgstr "ボイス"
@@ -4877,9 +5342,18 @@ msgstr "ボイス"
 msgid "Voice & Video"
 msgstr ""
 
+#: components/app/interface/settings/user/keybinds/Keybinds.tsx
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Voice Activity"
+msgstr ""
+
 #: components/modal/modals/CreateChannel.tsx
 msgid "Voice Channel"
 msgstr "ボイスチャンネル"
+
+#: components/app/interface/settings/user/voice/VoiceChannelOptions.tsx
+msgid "Voice Channels"
+msgstr ""
 
 #: src/interface/navigation/channels/VoiceDock.tsx
 msgid "Voice connected"
@@ -4906,6 +5380,10 @@ msgstr ""
 #: src/AndroidNag.tsx
 msgid "We are working hard on optimising our web app for mobile."
 msgstr ""
+
+#: components/auth/src/flows/FlowLogin.tsx
+#~ msgid "We couldn't finish logging you in. Try again, and if it keeps happening, check Stoat's status."
+#~ msgstr ""
 
 #: components/auth/src/flows/FlowCreate.tsx
 msgid "We only use it to verify your account and help you get back in if you're ever locked out. We'll never sell it or send you spam."
@@ -4940,6 +5418,12 @@ msgstr "ウェブフック"
 msgid "Welcome back"
 msgstr ""
 
+#~ msgid "Welcome to"
+#~ msgstr "ようこそ"
+
+#~ msgid "Welcome!"
+#~ msgstr "ようこそ！"
+
 #: components/modal/modals/Changelog.tsx
 msgid "What's new"
 msgstr "新機能"
@@ -4964,6 +5448,9 @@ msgstr ""
 #: components/ui/components/features/voice/callCard/VoiceCallCardPreview.tsx
 msgid "with {0}"
 msgstr ""
+
+#~ msgid "With {0}"
+#~ msgstr ""
 
 #. placeholder {0}: names.length
 #: components/ui/components/features/voice/callCard/VoiceCallCardPreview.tsx
@@ -5027,6 +5514,13 @@ msgstr ""
 msgid "You are timed out and can't send messages right now."
 msgstr ""
 
+#: src/interface/Home.tsx
+#~ msgid "You can also click the gear icon in the bottom left."
+#~ msgstr ""
+
+#~ msgid "You can also right-click the user icon in the top left, or left click it if you're already home."
+#~ msgstr "左上のユーザーアイコンを右クリックするか、すでにホームにいる場合は左クリックしてください。"
+
 #: components/modal/modals/DeleteChannel.tsx
 msgid "You can re-open it later, but it will disappear on both sides."
 msgstr "また開き直すことは可能ですが、両者ともに消えてしまいます。"
@@ -5045,6 +5539,10 @@ msgstr ""
 msgid "You can't be in more than {0} servers, please leave one and try again."
 msgstr ""
 
+#: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
+msgid "You can't edit this role because it's at or above your highest role."
+msgstr ""
+
 #. placeholder {0}: err.max
 #: components/i18n/errors.tsx
 msgid "You can't have more than {0} channels on this server."
@@ -5053,6 +5551,14 @@ msgstr ""
 #. placeholder {0}: err.max
 #: components/i18n/errors.tsx
 msgid "You can't have more than {0} emojis on this server."
+msgstr ""
+
+#: components/i18n/errors.tsx
+msgid "You can't make changes while viewing as a role."
+msgstr ""
+
+#: components/app/interface/settings/server/roles/ServerRoleOverview.tsx
+msgid "You can't move or edit roles at or above your highest role, but you can view them."
 msgstr ""
 
 #: components/ui/components/features/voice/callCard/ParticipantTile.tsx
@@ -5141,6 +5647,9 @@ msgstr ""
 msgid "You need permission to speak in this channel to draw. Ask a moderator."
 msgstr ""
 
+#~ msgid "You were logged out!"
+#~ msgstr ""
+
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "You will not receive any notifications"
 msgstr "通知は一切届きません"
@@ -5162,6 +5671,10 @@ msgstr ""
 #: components/modal/modals/Invite.tsx
 msgid "You're already part of this server."
 msgstr "このサーバーにはすでに参加しています。"
+
+#: components/ui/components/features/messaging/composition/MessageBox.tsx
+msgid "You're viewing as a role, so messages can't be sent."
+msgstr ""
 
 #: components/i18n/errors.tsx
 msgid "You've already sent a request to this user."

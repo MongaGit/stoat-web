@@ -1,7 +1,7 @@
 import { For, Show, createResource, createSignal, onCleanup } from "solid-js";
 
 import { Plural, Trans, useLingui } from "@lingui/solid/macro";
-import { Channel, ForumPost, User } from "stoat.js";
+import { Channel, ForumPost, User } from "@stoat/lib";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";

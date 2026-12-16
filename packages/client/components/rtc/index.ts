@@ -1,9 +1,19 @@
 import { getVirtmic } from "./virtualMic";
 
-export { useVoice, VoiceContext, ehParticipanteOculto } from "./state";
+export { ehParticipanteOculto, useVoice, VoiceContext } from "./state";
+
+export {
+  isDoubleClickJoinAvailable,
+  shouldJoinOnDoubleClick,
+} from "./doubleClickJoin";
 
 export { InRoom } from "./components/InRoom";
 export { RoomAudioManager } from "./components/RoomAudioManager";
+export {
+  type NativeVoiceKeys,
+  type NativeVoiceKeyStatus,
+  nativeVoiceKeys,
+} from "./nativeVoiceKeys";
 export { stoatSinkName } from "./virtualMic";
 
 // O guarda veio do upstream: em contexto sem `mediaDevices` (pagina fora de

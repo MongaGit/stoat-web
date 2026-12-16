@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-29 18:29-0500\n"
-"PO-Revision-Date: 2026-10-16 23:49+0000\n"
+"PO-Revision-Date: 2026-11-22 19:18+0000\n"
 "Last-Translator: Steven Felix <stevenfelix505@gmail.com>\n"
 "Language-Team: Indonesian <https://translate.stoat.chat/projects/revolt/revolt-for-web/id/>\n"
 "Language: id\n"
@@ -54,6 +54,16 @@ msgstr ""
 #: components/ui/components/features/messaging/elements/BlockedMessage.tsx
 msgid "{0, plural, one {# blocked message} other {# blocked messages}}"
 msgstr "{0, plural, one {# pesan terblokir} other {# pesan terblokir}}"
+
+#. placeholder {0}: hidden()
+#: src/interface/navigation/channels/ViewAsBanner.tsx
+msgid "{0, plural, one {# channel you can't access isn't included, so this may not be a full picture} other {# channels you can't access aren't included, so this may not be a full picture}}"
+msgstr ""
+
+#. placeholder {0}: props.channel.recipientIds.size
+#: src/interface/channels/text/MemberSidebar.tsx
+msgid "{0, plural, one {# member} other {# members}}"
+msgstr ""
 
 #. placeholder {0}: mentions()
 #: components/ui/components/features/navigation/UnreadCallout.tsx
@@ -146,7 +156,7 @@ msgstr "{0} menunjuk {1} sebagai pemilik grup baru"
 #. placeholder {0}: onlineMembers()
 #: src/interface/channels/text/MemberSidebar.tsx
 msgid "{0} members online"
-msgstr ""
+msgstr "{0} anggota online"
 
 #. placeholder {0}: name(id)
 #. placeholder {1}: to + 1
@@ -321,6 +331,10 @@ msgstr "1 orang memberikan tanggapan"
 msgid "12 hours"
 msgstr "12 jam"
 
+#: components/modal/modals/AddFriend.tsx
+msgid "1234"
+msgstr ""
+
 #: components/app/interface/settings/user/Language.tsx
 msgid "24 hours"
 msgstr "24 jam"
@@ -352,6 +366,9 @@ msgstr ""
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Able to speak in voice call"
 msgstr "Dapat berbicara dalam panggilan suara"
+
+#~ msgid "About"
+#~ msgstr "Tentang"
 
 #: components/modal/modals/SignOutSessions.tsx
 msgid "Accept"
@@ -385,11 +402,11 @@ msgstr "Tambahkan teman baru"
 
 #: components/app/interface/settings/user/Account.tsx
 msgid "Add an account"
-msgstr ""
+msgstr "Tambahkan akun"
 
 #: components/app/interface/settings/user/Account.tsx
 msgid "Add an additional account login for fast-switching"
-msgstr ""
+msgstr "Tambahkan login akun tambahan untuk peralihan cepat"
 
 #: components/ui/components/features/profiles/ProfileActions.tsx
 msgid "Add Bot"
@@ -443,6 +460,9 @@ msgstr "Panel Admin"
 msgid "Advanced"
 msgstr "Lanjutan"
 
+#~ msgid "Affects all roles and users"
+#~ msgstr "Mempengaruhi semua peran dan pengguna"
+
 #: src/interface/channels/forum/ForumChannel.tsx
 #: src/interface/channels/voice/SoundboardPanel.tsx
 #: src/interface/Friends.tsx
@@ -461,6 +481,10 @@ msgstr "Semua peran memiliki penggantian."
 #: components/ui/components/design/LoadingScreen.tsx
 msgid "All Systems Operational"
 msgstr "Seluruh Sistem Beroperasi"
+
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Allow keybinds in other apps"
+msgstr ""
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Allow members to change name and avatar per-message"
@@ -486,13 +510,26 @@ msgstr "Sudah berteman dengan pengguna ini."
 msgid "Already have an account?"
 msgstr "Sudah punya akun?"
 
-#: components/markdown/plugins/customEmoji.tsx
-msgid "Alt+Click to yoink"
+#. placeholder {0}: conflicts() .map((action) => label(action)) .join(", ")
+#: components/app/interface/settings/user/keybinds/KeybindRow.tsx
+msgid "Also used by {0}"
 msgstr ""
+
+#: components/markdown/plugins/customEmoji.tsx
+msgid "Alt+Click to favourite"
+msgstr ""
+
+#: components/markdown/plugins/customEmoji.tsx
+#~ msgid "Alt+Click to yoink"
+#~ msgstr ""
 
 #: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
 msgid "Always Ask for Screen Share Quality"
 msgstr "Selalu Tanyakan Kualitas Berbagi Layar"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Always show Send Message button"
+msgstr ""
 
 #: components/app/interface/settings/user/Language.tsx
 msgid "American (MM/DD/YYYY)"
@@ -515,6 +552,10 @@ msgstr "Terjadi kesalahan."
 #: components/i18n/errors.tsx
 msgid "An internal error occurred. ({0})"
 msgstr "Terjadi kesalahan internal. ({0})"
+
+#: src/Interface.tsx
+msgid "An update was downloaded and is ready to install."
+msgstr ""
 
 #: components/app/interface/settings/InstallInstructions.tsx
 msgid "Android"
@@ -566,7 +607,7 @@ msgstr "Apakah kamu yakin ingin menghapus {0} dari {1}?"
 #. placeholder {0}: props.user?.username
 #: components/modal/modals/TransferGroup.tsx
 msgid "Are you sure you want to transfer ownership to <0>{0}</0>?"
-msgstr ""
+msgstr "Apakah Anda yakin ingin mengalihkan kepemilikan kepada <0>{0}</0>?"
 
 #: components/modal/modals/PinMessage.tsx
 msgid "Are you sure you want to unpin this message?"
@@ -750,13 +791,19 @@ msgstr "Sibuk"
 msgid "button"
 msgstr ""
 
+#~ msgid "By creating this bot, you agree to the <0>Acceptable Use Policy</0>."
+#~ msgstr "Dengan membuat bot ini, kamu menyetujui <0>Kebijakan Penggunaan yang Dapat Diterima</0>."
+
 #: components/modal/modals/CreateBot.tsx
 msgid "By creating this bot, you agree to the <0>Community Guidelines</0>."
-msgstr ""
+msgstr "Dengan membuat bot ini, Anda menyetujui <0>Pedoman Komunitas</0>."
+
+#~ msgid "By creating this server, you agree to the <0>Acceptable Use Policy</0>."
+#~ msgstr "Dengan membuat server ini, kamu menyetujui <0>Kebijakan Penggunaan yang Dapat Diterima</0>."
 
 #: components/modal/modals/CreateServer.tsx
 msgid "By creating this server, you agree to the <0>Community Guidelines</0>."
-msgstr ""
+msgstr "Dengan membuat server ini, Anda menyetujui <0>Pedoman Komunitas</0>."
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Bypass Slowmode"
@@ -780,9 +827,11 @@ msgstr "Tidak bisa mendapatkan status permintaan jelajahi saat ini"
 
 #: components/auth/src/flows/FlowLogin.tsx
 #: components/modal/modals/AddBot.tsx
+#: components/modal/modals/AvatarRadius.tsx
 #: components/modal/modals/BanMember.tsx
 #: components/modal/modals/BanNonMember.tsx
 #: components/modal/modals/Confirmar.tsx
+#: components/modal/modals/CreateInvite.tsx
 #: components/modal/modals/CropProcess.tsx
 #: components/modal/modals/DeleteBot.tsx
 #: components/modal/modals/DeleteCategory.tsx
@@ -812,6 +861,7 @@ msgstr "Tidak bisa mendapatkan status permintaan jelajahi saat ini"
 #: components/modal/modals/SignOutSessions.tsx
 #: components/modal/modals/TimeoutMember.tsx
 #: components/modal/modals/TransferGroup.tsx
+#: components/modal/modals/ViewAsRole.tsx
 #: src/interface/channels/forum/ForumPostView.tsx
 #: src/interface/channels/forum/ForumThread.tsx
 msgid "Cancel"
@@ -902,6 +952,10 @@ msgstr "Ganti avatar sendiri"
 msgid "Change own nickname"
 msgstr "Ganti nama panggilan sendiri"
 
+#: src/interface/navigation/channels/ViewAsBanner.tsx
+msgid "Change roles"
+msgstr ""
+
 #: components/app/interface/settings/user/bots/ViewBot.tsx
 msgid "Change this bot's username"
 msgstr "Ganti nama pengguna bot ini"
@@ -947,6 +1001,11 @@ msgstr "Mode Lambat Saluran"
 msgid "Channels"
 msgstr "Saluran"
 
+#: components/app/interface/settings/user/keybinds/Keybinds.tsx
+msgid "Chat"
+msgstr ""
+
+#: components/app/interface/settings/user/Accessibility.tsx
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Chat Input"
 msgstr "Masukan Obrolan"
@@ -959,6 +1018,9 @@ msgstr "Periksa kembali sesering mungkin untuk melihat apakah {0} Anda telah dis
 #: components/auth/src/flows/FlowCheck.tsx
 msgid "Check your email"
 msgstr "Periksa email Anda"
+
+#~ msgid "Check your mail!"
+#~ msgstr "Periksa email kamu!"
 
 #: components/app/interface/desktop/linhaDeAtualizacao.tsx
 msgid "Checking for updates…"
@@ -978,11 +1040,19 @@ msgstr "Pilih sebuah nama panggilan"
 
 #: components/modal/modals/SwapUser.tsx
 msgid "Choose an account"
+msgstr "Pilih akun"
+
+#: components/modal/modals/AvatarRadius.tsx
+msgid "Choose radius"
 msgstr ""
 
 #: components/modal/modals/Onboarding.tsx
 msgid "Choose username"
 msgstr "Pilih nama panggilan"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Circular"
+msgstr ""
 
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "Clear status"
@@ -993,7 +1063,7 @@ msgid "Click on the items below to learn more about different changes!"
 msgstr "Klik item di bawah untuk mempelajari lebih lanjut mengenai berbagai perubahan!"
 
 #: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
-msgid "Click the star on gifs to stash them here."
+msgid "Click the star on GIFs to stash them here."
 msgstr ""
 
 #: components/ui/components/features/profiles/ProfileBanner.tsx
@@ -1007,6 +1077,10 @@ msgstr "Klik untuk menampilkan deskripsi lengkap"
 #: components/ui/components/utils/Spoiler.tsx
 msgid "Click to show spoiler"
 msgstr "Klik untuk menampilkan spoiler"
+
+#: components/app/interface/settings/user/_AccountCard.tsx
+msgid "Click to update to the latest version"
+msgstr ""
 
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Client Settings"
@@ -1072,6 +1146,10 @@ msgstr ""
 #: src/interface/channels/forum/ForumPostView.tsx
 msgid "Collapse"
 msgstr ""
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
+#~ msgid "Collapse call window"
+#~ msgstr "Ciutkan jendela panggilan"
 
 #: src/interface/channels/forum/ForumPostView.tsx
 msgid "Collapse post"
@@ -1190,6 +1268,9 @@ msgstr "Salin ID saluran"
 msgid "Copy file"
 msgstr "Salin berkas"
 
+#~ msgid "Copy file link"
+#~ msgstr "Salin tautan berkas"
+
 #: components/app/interface/settings/user/bots/ViewBot.tsx
 msgid "Copy ID"
 msgstr "Salin ID"
@@ -1214,6 +1295,10 @@ msgstr "Salin Tautan"
 #: components/app/menus/MessageContextMenu.tsx
 msgid "Copy link to file"
 msgstr "Salin tautan ke berkas"
+
+#: components/app/menus/shared/GifboxContextMenu.tsx
+msgid "Copy link to GIF"
+msgstr ""
 
 #: components/app/menus/MessageContextMenu.tsx
 msgid "Copy message ID"
@@ -1274,6 +1359,7 @@ msgstr ""
 #: components/modal/modals/CreateCategory.tsx
 #: components/modal/modals/CreateChannel.tsx
 #: components/modal/modals/CreateGroup.tsx
+#: components/modal/modals/CreateInvite.tsx
 #: components/modal/modals/CreateRole.tsx
 #: components/modal/modals/CreateServer.tsx
 #: components/modal/modals/CreateWebhook.tsx
@@ -1283,6 +1369,13 @@ msgstr "Buat"
 #: components/app/interface/settings/server/invites/ListServerInvites.tsx
 msgid "Create a channel before inviting others!"
 msgstr "Buatlah saluran sebelum mengundang orang lain!"
+
+#~ msgid "Create a group"
+#~ msgstr "Buat sebuah grup"
+
+#: src/interface/Home.tsx
+#~ msgid "Create a group or server"
+#~ msgstr "Buat grup atau server"
 
 #: components/modal/modals/CreateBot.tsx
 msgid "Create a new bot"
@@ -1297,6 +1390,9 @@ msgstr "Buat kategori baru"
 msgid "Create a new group"
 msgstr "Buat grup baru"
 
+#~ msgid "Create a new role"
+#~ msgstr "Buat peran baru"
+
 #: components/modal/modals/CreateWebhook.tsx
 msgid "Create a webhook"
 msgstr "Buat webhook"
@@ -1305,6 +1401,9 @@ msgstr "Buat webhook"
 #: components/auth/src/flows/FlowCreate.tsx
 msgid "Create account"
 msgstr "Buat akun"
+
+#~ msgid "Create an account"
+#~ msgstr "Buat akun"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Create and edit server roles"
@@ -1420,6 +1519,10 @@ msgstr "Kata Sandi Saat Ini"
 msgid "Current Session"
 msgstr "Sesi Saat Ini"
 
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Custom"
+msgstr ""
+
 #: components/ui/components/design/ColourPicker.tsx
 msgid "Custom colour"
 msgstr "Warna khusus"
@@ -1480,6 +1583,9 @@ msgstr ""
 #: components/ui/components/features/messaging/composition/picker/EmojiPicker.tsx
 msgid "Default"
 msgstr "Bawaan"
+
+#~ msgid "Default Permissions"
+#~ msgstr "Izin Bawaan"
 
 #: components/app/interface/settings/channel/ForumSettings.tsx
 msgid "Default sorting"
@@ -1578,7 +1684,7 @@ msgstr "Hapus Server"
 
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Delete session"
-msgstr ""
+msgstr "Hapus sesi"
 
 #: src/interface/channels/forum/ForumThread.tsx
 msgid "Delete this comment?"
@@ -1675,6 +1781,10 @@ msgstr "Jangan hapus pesan"
 msgid "Don't notify others that you've left"
 msgstr "Jangan beritahu orang lain bahwa kamu telah pergi"
 
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Don't play GIFs automatically"
+msgstr ""
+
 #: src/AndroidNag.tsx
 msgid "Don't show this again"
 msgstr "Jangan tampilkan ini lagi"
@@ -1694,6 +1804,10 @@ msgstr "Didonasikan kepada Stoat"
 #: components/modal/modals/MFARecovery.tsx
 msgid "Done"
 msgstr "Selesai"
+
+#: components/app/interface/settings/user/voice/VoiceChannelOptions.tsx
+msgid "Double-click a voice channel in the channel list to join it straight away."
+msgstr ""
 
 #: components/auth/src/AppUpsell.tsx
 msgid "Download for desktop"
@@ -1813,7 +1927,7 @@ msgid "Email"
 msgstr "Email"
 
 #: components/app/interface/settings/user/Accessibility.tsx
-msgid "Embeded Gif's will only play when the mouse hovers over them."
+msgid "Embedded GIFs will only play when the mouse hovers over them or in the image modal."
 msgstr ""
 
 #: components/app/interface/settings/server/emojis/EmojiList.tsx
@@ -1856,7 +1970,7 @@ msgstr "Hidupkan efek transparansi kaca/buram (lambat pada mesin lama)"
 
 #: components/i18n/errors.tsx
 msgid "Encountered a problem while saving previous session."
-msgstr ""
+msgstr "Mengalami masalah saat menyimpan sesi sebelumnya."
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardActions.tsx
 msgid "End call"
@@ -1936,6 +2050,14 @@ msgstr ""
 msgid "Expand post"
 msgstr ""
 
+#: components/modal/modals/CreateInvite.tsx
+msgid "Expire After"
+msgstr ""
+
+#: components/app/interface/settings/server/invites/ListServerInvites.tsx
+msgid "Expires"
+msgstr ""
+
 #: components/modal/modals/LinkWarning.tsx
 msgid "External links can be dangerous!"
 msgstr "Tautan eksternal bisa berbahaya!"
@@ -1974,7 +2096,7 @@ msgstr ""
 
 #: components/app/menus/MessageContextMenu.tsx
 #: components/ui/components/utils/GifEmbed.tsx
-msgid "Favourite Gif"
+msgid "Favourite GIF"
 msgstr ""
 
 #: components/ui/components/features/messaging/composition/picker/EmojiPicker.tsx
@@ -1996,6 +2118,9 @@ msgstr "Berkas harus lebih kecil dari {0}"
 #: src/interface/Home.tsx
 msgid "Find a community based on your hobbies or interests."
 msgstr "Temukan komunitas berdasarkan hobi atau minat kamu."
+
+#~ msgid "Find your com<0/>munity,<1/>connect with the world."
+#~ msgstr "Temukan ko<0/>munitasmu,<1/>terhubung dengan dunia."
 
 #: components/ui/components/features/profiles/ProfileStatus.tsx
 #: src/interface/channels/text/MemberSidebar.tsx
@@ -2119,6 +2244,10 @@ msgstr "Dapatkan Stoat untuk Android dan tetap terhubung dengan teman-teman Anda
 msgid "Get the desktop app for Windows, macOS and Linux and keep your conversations one click away."
 msgstr "Dapatkan aplikasi desktop untuk Windows, macOS dan Linux dan akses percakapan Anda hanya dengan satu klik."
 
+#: components/app/menus/shared/GifboxContextMenu.tsx
+msgid "Gifbox Admin Panel"
+msgstr ""
+
 #: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
 msgid "Gifbox is our own GIF service, so you can keep sharing GIFs right here on Stoat."
 msgstr "Gifbox adalah layanan GIF milik kami sendiri, jadi kamu bisa terus berbagi GIF di sini di Stoat."
@@ -2158,6 +2287,9 @@ msgstr "Buka pengaturan akun untuk mengedit nama pengguna kamu"
 #: src/interface/Home.tsx
 msgid "Go to the Stoat Lounge"
 msgstr "Pergi ke Ruang Santai Stoat"
+
+#~ msgid "Go to the testers server"
+#~ msgstr "Pergi ke server penguji"
 
 #: components/modal/modals/Onboarding.tsx
 msgid "Good"
@@ -2205,6 +2337,9 @@ msgstr ""
 msgid "Hear other people and see their video"
 msgstr "Dengarkan orang lain dan lihat video mereka"
 
+#~ msgid "Hello!"
+#~ msgstr "Halo!"
+
 #: components/auth/src/AuthPage.tsx
 msgid "Help"
 msgstr "Bantuan"
@@ -2221,9 +2356,18 @@ msgstr "Membantu menerjemahkan Stoat"
 msgid "Here is your invite code:"
 msgstr ""
 
+#. placeholder {0}: link()
+#: components/modal/modals/CreateInvite.tsx
+#~ msgid "Here is your new invite code: <0>{0}</0>"
+#~ msgstr "Ini kode undangan baru kamu: <0>{0}</0>"
+
 #: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
 msgid "Hide others"
 msgstr ""
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
+#~ msgid "Hide Others"
+#~ msgstr "Sembunyikan yang Lain"
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
 msgid "Hide people without video"
@@ -2274,6 +2418,10 @@ msgstr "ID disalin ke papan klip"
 msgid "Idle"
 msgstr "Diam"
 
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "If disabled, the Send Message button will only appear on mobile"
+msgstr ""
+
 #: components/modal/modals/ReportContent.tsx
 msgid "Illegal hacking or cracking"
 msgstr "Peretasan atau pembobolan ilegal"
@@ -2288,6 +2436,14 @@ msgstr "Sementara itu, instal Stoat dari Google Play untuk pengalaman yang lebih
 
 #: src/interface/Friends.tsx
 msgid "Incoming"
+msgstr "Masuk"
+
+#: components/app/interface/settings/user/keybinds/Keybinds.tsx
+msgid "Input mode"
+msgstr ""
+
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Input Mode"
 msgstr ""
 
 #: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
@@ -2311,6 +2467,10 @@ msgstr ""
 msgid "Install"
 msgstr ""
 
+#: src/Interface.tsx
+msgid "Install update"
+msgstr ""
+
 #: components/app/interface/settings/InstallInstructions.tsx
 msgid "Installing Stoat only takes a few taps. We'll guide you through it."
 msgstr ""
@@ -2330,6 +2490,10 @@ msgstr "Font Antarmuka"
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "Invisible"
 msgstr "Tak Terlihat"
+
+#: src/interface/Home.tsx
+#~ msgid "Invite all of your friends, some cool bots, and throw a big party."
+#~ msgstr "Undang semua teman kamu, beberapa bot keren, dan adakan pesta besar."
 
 #: components/app/interface/settings/user/bots/ViewBot.tsx
 msgid "Invite Bot"
@@ -2399,10 +2563,18 @@ msgstr "Bergabunglah dengan Ruang Santai Stoat"
 msgid "Join the voice channel"
 msgstr "Bergabung ke saluran suara"
 
+#: components/app/interface/settings/user/voice/VoiceChannelOptions.tsx
+msgid "Join voice channels with a double click"
+msgstr ""
+
 #: components/ui/components/features/messaging/elements/Invite.tsx
 #: components/ui/components/features/profiles/ProfileJoined.tsx
 msgid "Joined"
 msgstr "Telah bergabung"
+
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Jump to latest messages"
+msgstr ""
 
 #: components/ui/components/features/messaging/bars/JumpToBottom.tsx
 msgid "Jump to present"
@@ -2415,6 +2587,10 @@ msgstr "Lompat ke awal"
 #: components/modal/modals/ChannelToggleMature.tsx
 msgid "Keep as is"
 msgstr "Biarkan apa adanya"
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Keybinds"
+msgstr ""
 
 #: components/modal/modals/KickMember.tsx
 msgid "Kick"
@@ -2569,10 +2745,20 @@ msgstr ""
 msgid "Locked"
 msgstr ""
 
+#: components/app/interface/settings/server/roles/ServerRoleOverview.tsx
+msgid "Locked role"
+msgstr ""
+
 #: components/auth/src/AuthPage.tsx
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Log in"
 msgstr "Masuk"
+
+#~ msgid "Log In"
+#~ msgstr "Masuk"
+
+#~ msgid "Log in again"
+#~ msgstr "Masuk lagi"
 
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Log in to pick up right where you left off."
@@ -2594,6 +2780,9 @@ msgstr "Keluar dari Sesi Lainnya"
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Logging you in…"
 msgstr "Memasukkan Anda…"
+
+#~ msgid "Login"
+#~ msgstr "Masuk"
 
 #: components/app/interface/settings/user/Sessions.tsx
 msgid "Logs you out of all sessions except this device."
@@ -2681,6 +2870,10 @@ msgstr "Tandai belum dibaca"
 msgid "Mark folder as read"
 msgstr ""
 
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Mark server as read"
+msgstr ""
+
 #: components/modal/modals/ChannelToggleMature.tsx
 msgid "Mark this channel as mature?"
 msgstr "Tandai saluran ini sebagai dewasa?"
@@ -2688,6 +2881,14 @@ msgstr "Tandai saluran ini sebagai dewasa?"
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Masquerade"
 msgstr "Penyamaran"
+
+#: components/modal/modals/CreateInvite.tsx
+msgid "Max Uses"
+msgstr ""
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
+#~ msgid "Maximize call window"
+#~ msgstr "Perbesar jendela panggilan"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 #: components/app/interface/settings/ServerSettings.tsx
@@ -2749,6 +2950,14 @@ msgstr "Pesan tidak dimuat, klik untuk melompat"
 #: components/app/interface/settings/user/notifications/Sounds.tsx
 msgid "Message received"
 msgstr ""
+
+#: components/app/interface/settings/user/notifications/Sounds.tsx
+#~ msgid "Message Received"
+#~ msgstr "Pesan Diterima"
+
+#: components/app/interface/settings/user/notifications/Sounds.tsx
+#~ msgid "Message Sent"
+#~ msgstr "Pesan Terkirim"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Message Size"
@@ -2900,6 +3109,10 @@ msgstr "Bot Saya"
 msgid "Name"
 msgstr "Nama"
 
+#: components/app/interface/settings/user/keybinds/Keybinds.tsx
+msgid "Navigation"
+msgstr ""
+
 #: src/interface/home/Timeline.tsx
 msgid "Nenhum canal de fórum por aqui ainda."
 msgstr ""
@@ -2911,6 +3124,11 @@ msgstr ""
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Neutral"
 msgstr "Netral"
+
+#: components/app/interface/settings/server/invites/ListServerInvites.tsx
+#: components/modal/modals/CreateInvite.tsx
+msgid "Never"
+msgstr ""
 
 #: src/interface/channels/forum/ForumChannel.tsx
 msgid "New"
@@ -2967,6 +3185,14 @@ msgstr "Baru yang belum dibaca"
 msgid "Newest"
 msgstr ""
 
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Next channel"
+msgstr ""
+
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Next server"
+msgstr ""
+
 #: components/modal/modals/ServerIdentity.tsx
 msgid "Nickname"
 msgstr "Nama panggilan"
@@ -2994,6 +3220,10 @@ msgstr ""
 #: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
 msgid "No GIFs found"
 msgstr "Tidak ada GIF yang ditemukan"
+
+#: components/modal/modals/CreateInvite.tsx
+msgid "No limit"
+msgstr ""
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsOverview.tsx
 msgid "No permissions set yet"
@@ -3045,6 +3275,22 @@ msgstr "Normal"
 msgid "Not of minimum age to use the platform"
 msgstr "Belum mencapai usia minimum untuk menggunakan platform ini"
 
+#: components/app/interface/settings/user/keybinds/KeybindRow.tsx
+msgid "not set"
+msgstr ""
+
+#: components/app/interface/settings/user/keybinds/KeybindRow.tsx
+msgid "Not set"
+msgstr ""
+
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Not set, pick a key in Keybinds"
+msgstr ""
+
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Not set, your mic stays off until you pick a key in Keybinds"
+msgstr ""
+
 #: src/interface/channels/voice/musicbox/VolumeMusicBox.tsx
 msgid "Nothing is playing right now."
 msgstr ""
@@ -3061,6 +3307,7 @@ msgstr ""
 msgid "Nothing to share here."
 msgstr ""
 
+#: components/app/interface/settings/user/Accessibility.tsx
 #: components/app/interface/settings/UserSettings.tsx
 #: components/app/menus/ServerContextMenu.tsx
 #: components/app/menus/shared/NotificationContextMenu.tsx
@@ -3138,9 +3385,12 @@ msgstr "Daring"
 msgid "Only mentions will notify you"
 msgstr "Hanya sebutan yang akan memberitahu kamu"
 
-#: components/app/interface/settings/user/Accessibility.tsx
-msgid "Only play GIFs when mouse hovers over"
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Only send audio while you hold a key down"
 msgstr ""
+
+#~ msgid "Oops, something went wrong! {e}"
+#~ msgstr "Ups, terjadi kesalahan! {e}"
 
 #: components/modal/modals/Invite.tsx
 msgid "Open"
@@ -3159,9 +3409,17 @@ msgstr "Buka pengaturan saluran"
 msgid "Open file"
 msgstr "Buka berkas"
 
+#: components/app/menus/shared/GifboxContextMenu.tsx
+msgid "Open in Gifbox"
+msgstr ""
+
 #: components/app/menus/ServerContextMenu.tsx
 msgid "Open server settings"
 msgstr "Buka pengaturan server"
+
+#: src/interface/Home.tsx
+#~ msgid "Open settings"
+#~ msgstr "Buka pengaturan"
 
 #: components/app/interface/settings/InstallInstructions.tsx
 msgid "Open this page in Chrome"
@@ -3185,7 +3443,7 @@ msgstr ""
 
 #: src/interface/Friends.tsx
 msgid "Outgoing"
-msgstr ""
+msgstr "Keluar"
 
 #: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
 msgid "Output Volume"
@@ -3285,9 +3543,20 @@ msgstr ""
 msgid "Please confirm this action using the selected method."
 msgstr "Silahkan konfirmasi tindakan ini menggunakan metode yang dipilih."
 
+#: components/modal/modals/AddFriend.tsx
+msgid "Please enter a username and a 4-digit tag."
+msgstr ""
+
+#: components/modal/modals/AddFriend.tsx
+msgid "Please enter a username."
+msgstr ""
+
 #: components/auth/src/flows/Form.tsx
 msgid "Please enter your email."
 msgstr "Silahkan masukkan email kamu."
+
+#~ msgid "Please log in again."
+#~ msgstr "Silahkan masuk kembali."
 
 #: components/modal/modals/MFARecovery.tsx
 msgid "Please save these to a safe location."
@@ -3317,6 +3586,14 @@ msgstr ""
 msgid "Powered by RNNoise"
 msgstr "Didukung oleh RNNoise"
 
+#: components/app/interface/settings/user/keybinds/KeybindRow.tsx
+msgid "Press a key, Escape to cancel or Backspace to clear"
+msgstr ""
+
+#: components/app/interface/settings/user/keybinds/KeybindRow.tsx
+msgid "Press a key…"
+msgstr ""
+
 #: components/app/interface/settings/InstallInstructions.tsx
 msgid "Press the"
 msgstr ""
@@ -3326,8 +3603,16 @@ msgstr ""
 msgid "Preview"
 msgstr "Pratinjau"
 
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Previous channel"
+msgstr ""
+
 #: components/modal/modals/QuickSwitch.tsx
 msgid "PREVIOUS CHANNELS"
+msgstr ""
+
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Previous server"
 msgstr ""
 
 #: components/app/interface/settings/UserSettings.tsx
@@ -3338,6 +3623,9 @@ msgstr "Privasi"
 #: components/auth/src/flows/FlowCreate.tsx
 msgid "Privacy policy"
 msgstr "Kebijakan privasi"
+
+#~ msgid "Privacy Policy"
+#~ msgstr "Kebijakan Privasi"
 
 #: components/markdown/plugins/anchors.tsx
 msgid "Private Channel"
@@ -3356,6 +3644,10 @@ msgstr "Profil"
 msgid "Profile Bio"
 msgstr "Bio Profil"
 
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Profile Picture shape"
+msgstr ""
+
 #: components/modal/modals/ReportContent.tsx
 msgid "Promotes harm"
 msgstr "Mempromosikan kekerasan"
@@ -3371,6 +3663,31 @@ msgstr "Email atau kata sandi yang disediakan salah."
 
 #: components/modal/modals/CreateForumPost.tsx
 msgid "Publish"
+msgstr ""
+
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Push to mute"
+msgstr ""
+
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Push to talk"
+msgstr ""
+
+#: components/app/interface/settings/user/keybinds/Keybinds.tsx
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Push to Talk"
+msgstr ""
+
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Push to talk only works while Stoat is focused until you allow Accessibility access"
+msgstr ""
+
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Push to Talk Release Delay"
+msgstr ""
+
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Quick switcher"
 msgstr ""
 
 #: src/interface/channels/forum/MarkdownComposer.tsx
@@ -3461,6 +3778,13 @@ msgstr "Kode Pemulihan"
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Reduced"
 msgstr "Dikurangi"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Reduced Motion"
+msgstr ""
+
+#~ msgid "Register"
+#~ msgstr "Daftar"
 
 #: components/modal/modals/AddBot.tsx
 msgid "Registered since <0/>"
@@ -3580,6 +3904,10 @@ msgstr "Membalas"
 msgid "Report"
 msgstr "Laporkan"
 
+#: components/app/menus/shared/GifboxContextMenu.tsx
+msgid "Report GIF"
+msgstr ""
+
 #: components/app/menus/MessageContextMenu.tsx
 msgid "Report message"
 msgstr "Laporkan pesan"
@@ -3627,6 +3955,11 @@ msgstr "Atur ulang kata sandi"
 msgid "Reset Recovery Codes"
 msgstr "Atur Ulang Kode Pemulihan"
 
+#. placeholder {0}: defaultSequence(props.action).length ? formatSequence(defaultSequence(props.action), isMac) : t`not set`
+#: components/app/interface/settings/user/keybinds/KeybindRow.tsx
+msgid "Reset to {0}"
+msgstr ""
+
 #: components/app/interface/settings/user/bots/ViewBot.tsx
 msgid "Reset Token"
 msgstr "Atur Ulang Token"
@@ -3638,6 +3971,11 @@ msgstr "Masalah keamanan diungkapkan secara bertanggung jawab"
 #: components/app/interface/desktop/Titlebar.tsx
 msgid "Restart and update"
 msgstr ""
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardActions.tsx
+#: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
+#~ msgid "Restore call window"
+#~ msgstr "Pulihkan jendela panggilan"
 
 #: components/app/menus/DraftMessageContextMenu.tsx
 msgid "Retry sending"
@@ -3681,6 +4019,10 @@ msgstr "Peran"
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsOverview.tsx
 msgid "Roles with No Overrides"
 msgstr "Peran Tanpa Penggantian"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Rounded"
+msgstr ""
 
 #: components/app/interface/settings/channel/Overview.tsx
 #: components/app/interface/settings/channel/webhooks/ViewWebhook.tsx
@@ -3795,6 +4137,10 @@ msgstr "Pilih masukan audio"
 #: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
 msgid "Select audio output"
 msgstr "Pilih keluaran audio"
+
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Select input mode"
+msgstr ""
 
 #: components/modal/modals/CreateGroup.tsx
 msgid "Select members to add"
@@ -3971,9 +4317,17 @@ msgstr "Bagikan kamera atau layar dalam panggilan suara"
 msgid "Share screen"
 msgstr "Bagikan layar"
 
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Sharp"
+msgstr ""
+
 #: components/app/interface/settings/user/Native.tsx
 msgid "Show corrections and suggestions as you type."
 msgstr "Tampilkan koreksi dan saran saat kamu mengetik."
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
+#~ msgid "Show Others"
+#~ msgstr "Tampilkan Lainnya"
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
 msgid "Show others at the bottom"
@@ -3984,12 +4338,22 @@ msgid "Show people without video"
 msgstr ""
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-msgid "Show send message button"
-msgstr "Tampilkan tombol kirim pesan"
+#~ msgid "Show send message button"
+#~ msgstr "Tampilkan tombol kirim pesan"
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardActions.tsx
 msgid "Show the border on my screen"
 msgstr ""
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Show unread conversations in server list"
+msgstr ""
+
+#~ msgid "Sign into Stoat"
+#~ msgstr "Masuk ke dalam Stoat"
+
+#~ msgid "Sign Up"
+#~ msgstr "Daftar"
 
 #: components/app/interface/channels/text/Message.tsx
 msgid "Silent"
@@ -4140,6 +4504,9 @@ msgstr "Stoat untuk Desktop"
 msgid "Stoat Founder"
 msgstr "Pendiri Stoat"
 
+#~ msgid "Stoat is one of the best ways to stay connected with your friends and community, anywhere, anytime."
+#~ msgstr "Stoat adalah salah satu cara terbaik untuk tetap terhubung dengan teman dan komunitas kamu, dimana saja, kapan saja."
+
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 msgid "Stoat rocks!"
 msgstr "Stoat keren!"
@@ -4180,6 +4547,18 @@ msgstr ""
 msgid "Stop sharing"
 msgstr "Berhenti berbagi"
 
+#: src/interface/navigation/channels/ViewAsBanner.tsx
+msgid "Stop viewing"
+msgstr ""
+
+#: components/app/interface/settings/user/notifications/Sounds.tsx
+#~ msgid "Stream End"
+#~ msgstr "Siaran Berakhir"
+
+#: components/app/interface/settings/user/notifications/Sounds.tsx
+#~ msgid "Stream Start"
+#~ msgstr "Siaran Dimulai"
+
 #: src/interface/channels/forum/MarkdownComposer.tsx
 msgid "Strikethrough"
 msgstr ""
@@ -4210,7 +4589,7 @@ msgstr "Dukung proyek ini dengan berdonasi - terima kasih!"
 
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "Switch Accounts"
-msgstr ""
+msgstr "Beralih Akun"
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardPreview.tsx
 msgid "Switch to this voice channel"
@@ -4235,6 +4614,10 @@ msgstr "Sistem"
 #: components/app/interface/settings/server/Overview.tsx
 msgid "System message channels"
 msgstr "Saluran pesan sistem"
+
+#: components/modal/modals/AddFriend.tsx
+msgid "Tag"
+msgstr ""
 
 #: components/app/interface/settings/channel/ForumSettings.tsx
 #: components/modal/modals/CreateForumPost.tsx
@@ -4277,6 +4660,9 @@ msgstr "Cegah sementara anggota dengan peringkat lebih rendah untuk berinteraksi
 #: components/auth/src/AuthPage.tsx
 msgid "Terms"
 msgstr "Persyaratan"
+
+#~ msgid "Terms of Service"
+#~ msgstr "Persyaratan Layanan"
 
 #: components/modal/modals/CreateChannel.tsx
 msgid "Text Channel"
@@ -4335,9 +4721,13 @@ msgstr "Server sudah ada di jelajahi, pengguna harus menghubungi dukungan untuk 
 msgid "The soundboard is only available in servers"
 msgstr ""
 
+#: components/modal/modals/AddFriend.tsx
+msgid "The tag must be exactly 4 digits."
+msgstr ""
+
 #: components/i18n/errors.tsx
 msgid "The web socket was unable to connect to the backend."
-msgstr ""
+msgstr "Soket web tidak dapat terhubung ke backend."
 
 #: components/app/interface/settings/user/Sync.tsx
 msgid "Theme"
@@ -4360,7 +4750,7 @@ msgstr "{0} ini dapat dijelajahi"
 #: components/auth/src/flows/FlowLogin.tsx
 #: components/client/Controller.ts
 msgid "This account is disabled."
-msgstr ""
+msgstr "Akun ini dinonaktifkan."
 
 #: components/i18n/errors.tsx
 msgid "This account is not activated! Please check your account's inbox and try again."
@@ -4443,6 +4833,14 @@ msgstr "Kata sandi ini sebelumnya pernah muncul dalam kebocoran keamanan, harap 
 msgid "This post is locked. No new comments."
 msgstr ""
 
+#: src/interface/channels/text/TextChannel.tsx
+msgid "This role can't read the message history in this channel."
+msgstr ""
+
+#: src/interface/ServerHome.tsx
+msgid "This role can't see any channels."
+msgstr ""
+
 #: components/app/interface/settings/server/Overview.tsx
 msgid "This server is about..."
 msgstr "Server ini tentang..."
@@ -4514,9 +4912,17 @@ msgstr ""
 msgid "Todas as versões publicadas, incluindo as anteriores."
 msgstr ""
 
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Toggle deafen"
+msgstr ""
+
 #: src/interface/common/CommonHeader.tsx
 msgid "Toggle main sidebar"
 msgstr "Alihkan bilah sisi utama"
+
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Toggle mute"
+msgstr ""
 
 #: components/app/interface/settings/user/bots/ViewBot.tsx
 msgid "Token copied to clipboard"
@@ -4538,7 +4944,7 @@ msgstr "Tradisional (DD/MM/YYYY)"
 #: components/app/menus/UserContextMenu.tsx
 #: components/modal/modals/TransferGroup.tsx
 msgid "Transfer Ownership"
-msgstr ""
+msgstr "Alihkan Kepemilikan"
 
 #: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
 msgid "Trending GIFs"
@@ -4596,7 +5002,7 @@ msgstr ""
 
 #: components/app/menus/MessageContextMenu.tsx
 #: components/ui/components/utils/GifEmbed.tsx
-msgid "Unfavourite Gif"
+msgid "Unfavourite GIF"
 msgstr ""
 
 #: components/ui/components/design/LoadingScreen.tsx
@@ -4672,6 +5078,14 @@ msgstr "Iklan yang tidak diminta atau spam"
 msgid "Until I turn it back on"
 msgstr "Hingga saya menghidupkannya lagi"
 
+#: components/app/interface/settings/user/_AccountCard.tsx
+msgid "Update available"
+msgstr ""
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Update available, click to reload"
+msgstr ""
+
 #: src/interface/home/AppDesktop.tsx
 msgid "Update ready"
 msgstr ""
@@ -4705,17 +5119,21 @@ msgstr ""
 msgid "Upvote"
 msgstr ""
 
+#: components/modal/modals/AvatarRadius.tsx
+msgid "Use"
+msgstr ""
+
 #: components/modal/modals/JoinServer.tsx
 msgid "Use a code or invite link"
 msgstr "Gunakan kode atau tautan undangan"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Use emoji from other servers"
-msgstr ""
+msgstr "Gunakan emoji dari server lain"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Use External Emojis"
-msgstr ""
+msgstr "Gunakan Emoji Eksternal"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Use MusicBox"
@@ -4746,6 +5164,10 @@ msgstr "Pengguna melanggar aturan tertentu…"
 msgid "User Joined"
 msgstr "Pengguna Bergabung"
 
+#: components/app/interface/settings/user/notifications/Sounds.tsx
+#~ msgid "User Joined Call"
+#~ msgstr "Pengguna Bergabung dalam Panggilan"
+
 #: components/app/interface/settings/server/Overview.tsx
 msgid "User Kicked"
 msgstr "Pengguna Diusir"
@@ -4754,13 +5176,17 @@ msgstr "Pengguna Diusir"
 msgid "User Left"
 msgstr "Pengguna Pergi"
 
+#: components/app/interface/settings/user/notifications/Sounds.tsx
+#~ msgid "User Left Call"
+#~ msgstr "Pengguna Meninggalkan Panggilan"
+
 #: components/app/interface/settings/ServerSettings.tsx
 msgid "User Management"
 msgstr "Pengelolaan Pengguna"
 
 #: components/i18n/errors.tsx
 msgid "User session not found. Try switching users or logging in again."
-msgstr ""
+msgstr "Sesi pengguna tidak ditemukan. Coba beralih pengguna atau masuk lagi."
 
 #: components/app/interface/settings/UserSettings.tsx
 msgid "User Settings"
@@ -4769,6 +5195,10 @@ msgstr "Pengaturan Pengguna"
 #: components/modal/modals/ReportContent.tsx
 msgid "User's profile has inappropriate content"
 msgstr "Profil pengguna memiliki konten yang tidak pantas"
+
+#: components/modal/modals/AddFriend.tsx
+msgid "username"
+msgstr ""
 
 #: components/app/interface/settings/user/Account.tsx
 #: components/auth/src/flows/Form.tsx
@@ -4781,8 +5211,8 @@ msgid "Username"
 msgstr "Nama Pengguna"
 
 #: components/modal/modals/AddFriend.tsx
-msgid "username#1234"
-msgstr "namapengguna#1234"
+#~ msgid "username#1234"
+#~ msgstr "namapengguna#1234"
 
 #: components/modal/modals/ChannelToggleMature.tsx
 msgid "Users will be asked to confirm their age before joining this channel."
@@ -4795,6 +5225,10 @@ msgstr "Pengguna akan diminta untuk mengonfirmasi usia mereka sebelum membuka sa
 #: components/modal/modals/ChannelToggleMature.tsx
 msgid "Users will no longer be asked to confirm their age before joining this channel.<0/> Please ensure the content is appropriate for all ages."
 msgstr "Pengguna tidak lagi diminta untuk mengonfirmasi usia mereka sebelum bergabung dengan saluran ini.<0/> Harap pastikan kontennya sesuai untuk semua usia."
+
+#: components/app/interface/settings/server/invites/ListServerInvites.tsx
+msgid "Uses"
+msgstr ""
 
 #: src/interface/home/Timeline.tsx
 msgid "Ver os recentes"
@@ -4828,6 +5262,10 @@ msgstr "Versi:"
 msgid "Video"
 msgstr "Video"
 
+#: components/modal/modals/ViewAsRole.tsx
+msgid "View"
+msgstr ""
+
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "View Channel"
 msgstr "Lihat Saluran"
@@ -4844,6 +5282,9 @@ msgstr ""
 msgid "View members"
 msgstr "Lihat anggota"
 
+#~ msgid "View older updates"
+#~ msgstr "Lihat pembaruan sebelumnya"
+
 #: src/interface/channels/ChannelHeader.tsx
 msgid "View pinned messages"
 msgstr "Lihat pesan yang disematkan"
@@ -4852,9 +5293,27 @@ msgstr "Lihat pesan yang disematkan"
 msgid "View Recovery Codes"
 msgstr "Lihat Kode Pemulihan"
 
+#: components/modal/modals/ViewAsRole.tsx
+msgid "View server as"
+msgstr ""
+
+#: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
+#: components/app/interface/settings/server/roles/ServerRoleOverview.tsx
+msgid "View server as role"
+msgstr ""
+
 #: components/ui/components/design/LoadingScreen.tsx
 msgid "View status page"
 msgstr "Lihat halaman status"
+
+#. placeholder {0}: names()
+#: src/interface/navigation/channels/ViewAsBanner.tsx
+msgid "Viewing as {0}"
+msgstr ""
+
+#: src/interface/navigation/channels/ViewAsBanner.tsx
+msgid "Viewing as no roles"
+msgstr ""
 
 #: components/ui/components/features/messaging/bars/JumpToBottom.tsx
 msgid "Viewing older messages"
@@ -4869,6 +5328,7 @@ msgid "Você já está usando o aplicativo para computador. Os links abaixo serv
 msgstr ""
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
+#: components/app/interface/settings/user/keybinds/Keybinds.tsx
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Voice"
 msgstr "Suara"
@@ -4877,9 +5337,18 @@ msgstr "Suara"
 msgid "Voice & Video"
 msgstr "Suara & Video"
 
+#: components/app/interface/settings/user/keybinds/Keybinds.tsx
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Voice Activity"
+msgstr ""
+
 #: components/modal/modals/CreateChannel.tsx
 msgid "Voice Channel"
 msgstr "Saluran Suara"
+
+#: components/app/interface/settings/user/voice/VoiceChannelOptions.tsx
+msgid "Voice Channels"
+msgstr ""
 
 #: src/interface/navigation/channels/VoiceDock.tsx
 msgid "Voice connected"
@@ -4906,6 +5375,9 @@ msgstr ""
 #: src/AndroidNag.tsx
 msgid "We are working hard on optimising our web app for mobile."
 msgstr "Kami sedang bekerja keras untuk mengoptimalkan aplikasi web kami untuk perangkat seluler."
+
+#~ msgid "We couldn't finish logging you in. Try again, and if it keeps happening, check Stoat's status."
+#~ msgstr "Kami tidak dapat menyelesaikan proses masuk Anda. Coba lagi, dan jika ini terus terjadi, periksa status Stoat."
 
 #: components/auth/src/flows/FlowCreate.tsx
 msgid "We only use it to verify your account and help you get back in if you're ever locked out. We'll never sell it or send you spam."
@@ -4940,6 +5412,12 @@ msgstr "Webhook"
 msgid "Welcome back"
 msgstr "Selamat datang kembali"
 
+#~ msgid "Welcome to"
+#~ msgstr "Selamat datang di"
+
+#~ msgid "Welcome!"
+#~ msgstr "Selamat datang!"
+
 #: components/modal/modals/Changelog.tsx
 msgid "What's new"
 msgstr "Apa yang baru"
@@ -4958,12 +5436,15 @@ msgstr "Apakah pengguna lain dapat mengedit pengaturan ini"
 
 #: components/i18n/errors.tsx
 msgid "Whoops, you're already logged in as this user!"
-msgstr ""
+msgstr "Ups, Anda sudah masuk sebagai pengguna ini!"
 
 #. placeholder {0}: names.join(", ")
 #: components/ui/components/features/voice/callCard/VoiceCallCardPreview.tsx
 msgid "with {0}"
 msgstr "dengan {0}"
+
+#~ msgid "With {0}"
+#~ msgstr "Dengan {0}"
 
 #. placeholder {0}: names.length
 #: components/ui/components/features/voice/callCard/VoiceCallCardPreview.tsx
@@ -5027,6 +5508,13 @@ msgstr "Kamu telah dilarang dari server ini."
 msgid "You are timed out and can't send messages right now."
 msgstr "Waktu Anda dibatasi dan tidak dapat mengirim pesan saat ini."
 
+#: src/interface/Home.tsx
+#~ msgid "You can also click the gear icon in the bottom left."
+#~ msgstr "Kamu juga bisa mengklik ikon roda gigi di kiri bawah."
+
+#~ msgid "You can also right-click the user icon in the top left, or left click it if you're already home."
+#~ msgstr "Kamu juga bisa klik kanan ikon pengguna di kiri atas, atau klik kiri jika kamu sedang berada di beranda."
+
 #: components/modal/modals/DeleteChannel.tsx
 msgid "You can re-open it later, but it will disappear on both sides."
 msgstr "Kamu bisa membukanya kembali nanti, namun itu akan hilang di kedua sisi."
@@ -5045,6 +5533,10 @@ msgstr "Anda dapat meminta lagi di bawah"
 msgid "You can't be in more than {0} servers, please leave one and try again."
 msgstr "Kamu tidak bisa berada di lebih dari {0} server, silahkan tinggalkan salah satu dan coba lagi."
 
+#: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
+msgid "You can't edit this role because it's at or above your highest role."
+msgstr ""
+
 #. placeholder {0}: err.max
 #: components/i18n/errors.tsx
 msgid "You can't have more than {0} channels on this server."
@@ -5054,6 +5546,14 @@ msgstr "Kamu tidak bisa memiliki lebih dari {0} saluran di server ini."
 #: components/i18n/errors.tsx
 msgid "You can't have more than {0} emojis on this server."
 msgstr "Kamu tidak bisa memiliki lebih dari {0} emoji di server ini."
+
+#: components/i18n/errors.tsx
+msgid "You can't make changes while viewing as a role."
+msgstr ""
+
+#: components/app/interface/settings/server/roles/ServerRoleOverview.tsx
+msgid "You can't move or edit roles at or above your highest role, but you can view them."
+msgstr ""
 
 #: components/ui/components/features/voice/callCard/ParticipantTile.tsx
 msgid "You cannot draw here"
@@ -5098,7 +5598,7 @@ msgstr "Kamu tidak memiliki izin untuk melakukan ini."
 
 #: components/ui/components/features/messaging/elements/ConversationStart.tsx
 msgid "You don't have permission to see past messages."
-msgstr ""
+msgstr "Anda tidak memiliki izin untuk melihat pesan sebelumnya."
 
 #: components/ui/components/features/messaging/composition/MessageBox.tsx
 msgid "You don't have permission to send messages in this channel."
@@ -5141,6 +5641,9 @@ msgstr "Kamu membisukan pengguna ini."
 msgid "You need permission to speak in this channel to draw. Ask a moderator."
 msgstr ""
 
+#~ msgid "You were logged out!"
+#~ msgstr "Kamu telah keluar!"
+
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "You will not receive any notifications"
 msgstr "Kamu tidak akan menerima notifikasi lagi"
@@ -5162,6 +5665,10 @@ msgstr "Kamu sudah menjadi bagian dari grup ini."
 #: components/modal/modals/Invite.tsx
 msgid "You're already part of this server."
 msgstr "Kamu sudah menjadi bagian dari server ini."
+
+#: components/ui/components/features/messaging/composition/MessageBox.tsx
+msgid "You're viewing as a role, so messages can't be sent."
+msgstr ""
 
 #: components/i18n/errors.tsx
 msgid "You've already sent a request to this user."

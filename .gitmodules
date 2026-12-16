@@ -1,6 +1,3 @@
-[submodule "packages/stoat.js"]
-	path = packages/stoat.js
-	url = git@github.com:PoBruno/stoat-javascript-client-sdk.git
 [submodule "packages/client/assets"]
 	path = packages/client/assets
 	url = https://git.stoatinternal.com/brand/assets.git

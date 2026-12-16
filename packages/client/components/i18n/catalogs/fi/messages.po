@@ -3,15 +3,15 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-29 18:29-0500\n"
-"PO-Revision-Date: 2026-08-14 02:29+0000\n"
-"Last-Translator: Elli Niemeläinen <blarpdog@gmail.com>\n"
+"PO-Revision-Date: 2026-11-20 22:18+0000\n"
+"Last-Translator: MrNamelessKnight <laeppamoogle@gmail.com>\n"
 "Language-Team: Finnish <https://translate.stoat.chat/projects/revolt/revolt-for-web/fi/>\n"
 "Language: fi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.9.1\n"
+"X-Generator: Weblate 2026.10.1\n"
 
 #. js-lingui-explicit-id
 #: components/i18n/dayjs.tsx
@@ -55,10 +55,20 @@ msgstr ""
 msgid "{0, plural, one {# blocked message} other {# blocked messages}}"
 msgstr "{0, plural, one {# estetty viesti} other {# estettyä viestiä}}"
 
+#. placeholder {0}: hidden()
+#: src/interface/navigation/channels/ViewAsBanner.tsx
+msgid "{0, plural, one {# channel you can't access isn't included, so this may not be a full picture} other {# channels you can't access aren't included, so this may not be a full picture}}"
+msgstr ""
+
+#. placeholder {0}: props.channel.recipientIds.size
+#: src/interface/channels/text/MemberSidebar.tsx
+msgid "{0, plural, one {# member} other {# members}}"
+msgstr ""
+
 #. placeholder {0}: mentions()
 #: components/ui/components/features/navigation/UnreadCallout.tsx
 msgid "{0, plural, one {# new mention} other {# new mentions}}"
-msgstr ""
+msgstr "{0, plural, one {# uusi maininta} other {# uudet maininnat}}"
 
 #. placeholder {0}: participants().length
 #: src/interface/channels/forum/ForumPostView.tsx
@@ -100,7 +110,7 @@ msgstr "{0} muutti kanavan kuvakkeen"
 #. placeholder {0}: name(id)
 #: src/interface/navigation/servers/railDrag.ts
 msgid "{0} dropped"
-msgstr ""
+msgstr "{0} pudotettu"
 
 #. placeholder {0}: instance.globalLimits.server_emoji - props.server.emojis.length
 #: components/app/interface/settings/server/emojis/EmojiList.tsx
@@ -115,12 +125,12 @@ msgstr "{0} tiedostoa ylittivät {maxSizeFormatted} enimmäiskokorajan eikä nii
 #. placeholder {0}: name(id)
 #: src/interface/navigation/servers/railDrag.ts
 msgid "{0} is already at the bottom"
-msgstr ""
+msgstr "{0} on jo pohjalla"
 
 #. placeholder {0}: name(id)
 #: src/interface/navigation/servers/railDrag.ts
 msgid "{0} is already at the top"
-msgstr ""
+msgstr "{0} on jo ylhäällä"
 
 #. placeholder {0}: users()[0]!.username
 #: components/app/interface/channels/text/CompositionInfo.tsx
@@ -146,19 +156,19 @@ msgstr "{0} siirsi kanavan omistajuuden {1}lle"
 #. placeholder {0}: onlineMembers()
 #: src/interface/channels/text/MemberSidebar.tsx
 msgid "{0} members online"
-msgstr ""
+msgstr "{0} jäseniä paikalla"
 
 #. placeholder {0}: name(id)
 #. placeholder {1}: to + 1
 #. placeholder {2}: list.length
 #: src/interface/navigation/servers/railDrag.ts
 msgid "{0} moved to position {1} of {2}"
-msgstr ""
+msgstr "{0} siirrettiin {1} paikasta {2} paikkaan"
 
 #. placeholder {0}: name(id)
 #: src/interface/navigation/servers/railDrag.ts
 msgid "{0} picked up, use the arrow keys to move it and space to drop it"
-msgstr ""
+msgstr "{0} poimittiin, käytä nuolinäppäimiä liikuttaaksesi sitä ja välilyöntiä pudottaaksesi sen"
 
 #. placeholder {0}: (message.systemMessage as MessagePinnedSystemMessage).by?.username
 #: components/client/NotificationsWorker.tsx
@@ -321,6 +331,10 @@ msgstr "1 käyttäjä reagoi"
 msgid "12 hours"
 msgstr "12 tuntia"
 
+#: components/modal/modals/AddFriend.tsx
+msgid "1234"
+msgstr ""
+
 #: components/app/interface/settings/user/Language.tsx
 msgid "24 hours"
 msgstr "24 tuntia"
@@ -352,6 +366,9 @@ msgstr ""
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Able to speak in voice call"
 msgstr "Pystyy puhumaan puhekanavilla"
+
+#~ msgid "About"
+#~ msgstr "Tietoa"
 
 #: components/modal/modals/SignOutSessions.tsx
 msgid "Accept"
@@ -443,6 +460,9 @@ msgstr "Ylläpitopaneeli"
 msgid "Advanced"
 msgstr "Edistynyt"
 
+#~ msgid "Affects all roles and users"
+#~ msgstr "Vaikuttaa kaikkiin rooleihin ja käyttäjiin"
+
 #: src/interface/channels/forum/ForumChannel.tsx
 #: src/interface/channels/voice/SoundboardPanel.tsx
 #: src/interface/Friends.tsx
@@ -460,6 +480,10 @@ msgstr ""
 
 #: components/ui/components/design/LoadingScreen.tsx
 msgid "All Systems Operational"
+msgstr ""
+
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Allow keybinds in other apps"
 msgstr ""
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
@@ -486,12 +510,25 @@ msgstr "Olet jo ystäviä tämän käyttäjän kanssa."
 msgid "Already have an account?"
 msgstr ""
 
-#: components/markdown/plugins/customEmoji.tsx
-msgid "Alt+Click to yoink"
+#. placeholder {0}: conflicts() .map((action) => label(action)) .join(", ")
+#: components/app/interface/settings/user/keybinds/KeybindRow.tsx
+msgid "Also used by {0}"
 msgstr ""
+
+#: components/markdown/plugins/customEmoji.tsx
+msgid "Alt+Click to favourite"
+msgstr ""
+
+#: components/markdown/plugins/customEmoji.tsx
+#~ msgid "Alt+Click to yoink"
+#~ msgstr ""
 
 #: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
 msgid "Always Ask for Screen Share Quality"
+msgstr ""
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Always show Send Message button"
 msgstr ""
 
 #: components/app/interface/settings/user/Language.tsx
@@ -515,6 +552,10 @@ msgstr "Tapahtui virhe."
 #: components/i18n/errors.tsx
 msgid "An internal error occurred. ({0})"
 msgstr "Sisäinen virhe tapahtui. ({0})"
+
+#: src/Interface.tsx
+msgid "An update was downloaded and is ready to install."
+msgstr ""
 
 #: components/app/interface/settings/InstallInstructions.tsx
 msgid "Android"
@@ -750,9 +791,15 @@ msgstr "Kiireinen"
 msgid "button"
 msgstr ""
 
+#~ msgid "By creating this bot, you agree to the <0>Acceptable Use Policy</0>."
+#~ msgstr "Luomalla tämän botin, hyväksyt Stoatin <0>Hyväksyttävän Käytön Ehdot</0>."
+
 #: components/modal/modals/CreateBot.tsx
 msgid "By creating this bot, you agree to the <0>Community Guidelines</0>."
 msgstr ""
+
+#~ msgid "By creating this server, you agree to the <0>Acceptable Use Policy</0>."
+#~ msgstr "Luomalla tämän palvelimen, hyväksyt Stoatin <0>Hyväksyttävän Käytön Ehdot</0>."
 
 #: components/modal/modals/CreateServer.tsx
 msgid "By creating this server, you agree to the <0>Community Guidelines</0>."
@@ -780,9 +827,11 @@ msgstr ""
 
 #: components/auth/src/flows/FlowLogin.tsx
 #: components/modal/modals/AddBot.tsx
+#: components/modal/modals/AvatarRadius.tsx
 #: components/modal/modals/BanMember.tsx
 #: components/modal/modals/BanNonMember.tsx
 #: components/modal/modals/Confirmar.tsx
+#: components/modal/modals/CreateInvite.tsx
 #: components/modal/modals/CropProcess.tsx
 #: components/modal/modals/DeleteBot.tsx
 #: components/modal/modals/DeleteCategory.tsx
@@ -812,6 +861,7 @@ msgstr ""
 #: components/modal/modals/SignOutSessions.tsx
 #: components/modal/modals/TimeoutMember.tsx
 #: components/modal/modals/TransferGroup.tsx
+#: components/modal/modals/ViewAsRole.tsx
 #: src/interface/channels/forum/ForumPostView.tsx
 #: src/interface/channels/forum/ForumThread.tsx
 msgid "Cancel"
@@ -902,6 +952,10 @@ msgstr "Voi vaihtaa oman profiilikuvansa"
 msgid "Change own nickname"
 msgstr "Voi vaihtaa oman nimimerkkinsä"
 
+#: src/interface/navigation/channels/ViewAsBanner.tsx
+msgid "Change roles"
+msgstr ""
+
 #: components/app/interface/settings/user/bots/ViewBot.tsx
 msgid "Change this bot's username"
 msgstr ""
@@ -947,6 +1001,11 @@ msgstr ""
 msgid "Channels"
 msgstr "Kanavat"
 
+#: components/app/interface/settings/user/keybinds/Keybinds.tsx
+msgid "Chat"
+msgstr ""
+
+#: components/app/interface/settings/user/Accessibility.tsx
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Chat Input"
 msgstr "Keskustelusyöte"
@@ -959,6 +1018,9 @@ msgstr ""
 #: components/auth/src/flows/FlowCheck.tsx
 msgid "Check your email"
 msgstr ""
+
+#~ msgid "Check your mail!"
+#~ msgstr "Tarkista sähköpostisi!"
 
 #: components/app/interface/desktop/linhaDeAtualizacao.tsx
 msgid "Checking for updates…"
@@ -980,9 +1042,17 @@ msgstr "Valitse käyttäjänimi"
 msgid "Choose an account"
 msgstr ""
 
+#: components/modal/modals/AvatarRadius.tsx
+msgid "Choose radius"
+msgstr ""
+
 #: components/modal/modals/Onboarding.tsx
 msgid "Choose username"
 msgstr "Valitse käyttäjänimi"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Circular"
+msgstr ""
 
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "Clear status"
@@ -993,7 +1063,7 @@ msgid "Click on the items below to learn more about different changes!"
 msgstr "Klikkaa alla olevista linkeistä saadaksesi lisätietoa eri muutoksista!"
 
 #: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
-msgid "Click the star on gifs to stash them here."
+msgid "Click the star on GIFs to stash them here."
 msgstr ""
 
 #: components/ui/components/features/profiles/ProfileBanner.tsx
@@ -1007,6 +1077,10 @@ msgstr "Klikkaa nähdäksesi koko kuvaus"
 #: components/ui/components/utils/Spoiler.tsx
 msgid "Click to show spoiler"
 msgstr "Klikkaa näyttääksesi spoilerin"
+
+#: components/app/interface/settings/user/_AccountCard.tsx
+msgid "Click to update to the latest version"
+msgstr ""
 
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Client Settings"
@@ -1072,6 +1146,10 @@ msgstr ""
 #: src/interface/channels/forum/ForumPostView.tsx
 msgid "Collapse"
 msgstr ""
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
+#~ msgid "Collapse call window"
+#~ msgstr ""
 
 #: src/interface/channels/forum/ForumPostView.tsx
 msgid "Collapse post"
@@ -1215,6 +1293,10 @@ msgstr "Kopioi Linkki"
 msgid "Copy link to file"
 msgstr ""
 
+#: components/app/menus/shared/GifboxContextMenu.tsx
+msgid "Copy link to GIF"
+msgstr ""
+
 #: components/app/menus/MessageContextMenu.tsx
 msgid "Copy message ID"
 msgstr "Kopioi viestin tunniste"
@@ -1274,6 +1356,7 @@ msgstr ""
 #: components/modal/modals/CreateCategory.tsx
 #: components/modal/modals/CreateChannel.tsx
 #: components/modal/modals/CreateGroup.tsx
+#: components/modal/modals/CreateInvite.tsx
 #: components/modal/modals/CreateRole.tsx
 #: components/modal/modals/CreateServer.tsx
 #: components/modal/modals/CreateWebhook.tsx
@@ -1283,6 +1366,13 @@ msgstr "Luo"
 #: components/app/interface/settings/server/invites/ListServerInvites.tsx
 msgid "Create a channel before inviting others!"
 msgstr "Luo kanava ennen muiden kutsumista!"
+
+#~ msgid "Create a group"
+#~ msgstr "Luo ryhmä"
+
+#: src/interface/Home.tsx
+#~ msgid "Create a group or server"
+#~ msgstr "Luo ryhmä tai palvelin"
 
 #: components/modal/modals/CreateBot.tsx
 msgid "Create a new bot"
@@ -1297,6 +1387,9 @@ msgstr "Luo uusi kategoria"
 msgid "Create a new group"
 msgstr "Luo uusi ryhmä"
 
+#~ msgid "Create a new role"
+#~ msgstr "Luo uusi rooli"
+
 #: components/modal/modals/CreateWebhook.tsx
 msgid "Create a webhook"
 msgstr "Luo webhook"
@@ -1305,6 +1398,9 @@ msgstr "Luo webhook"
 #: components/auth/src/flows/FlowCreate.tsx
 msgid "Create account"
 msgstr ""
+
+#~ msgid "Create an account"
+#~ msgstr "Luo tili"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Create and edit server roles"
@@ -1420,6 +1516,10 @@ msgstr "Nykyinen salasana"
 msgid "Current Session"
 msgstr "Nykyinen istunto"
 
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Custom"
+msgstr ""
+
 #: components/ui/components/design/ColourPicker.tsx
 msgid "Custom colour"
 msgstr ""
@@ -1480,6 +1580,9 @@ msgstr ""
 #: components/ui/components/features/messaging/composition/picker/EmojiPicker.tsx
 msgid "Default"
 msgstr "Oletus"
+
+#~ msgid "Default Permissions"
+#~ msgstr "Oletusarvoiset valtuudet"
 
 #: components/app/interface/settings/channel/ForumSettings.tsx
 msgid "Default sorting"
@@ -1675,6 +1778,10 @@ msgstr ""
 msgid "Don't notify others that you've left"
 msgstr "Älä ilmoita muille, että olet lähtenyt"
 
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Don't play GIFs automatically"
+msgstr ""
+
 #: src/AndroidNag.tsx
 msgid "Don't show this again"
 msgstr ""
@@ -1694,6 +1801,10 @@ msgstr "Lahjoitti Stoatille"
 #: components/modal/modals/MFARecovery.tsx
 msgid "Done"
 msgstr "Valmis"
+
+#: components/app/interface/settings/user/voice/VoiceChannelOptions.tsx
+msgid "Double-click a voice channel in the channel list to join it straight away."
+msgstr ""
 
 #: components/auth/src/AppUpsell.tsx
 msgid "Download for desktop"
@@ -1813,7 +1924,7 @@ msgid "Email"
 msgstr "Sähköpostiosoite"
 
 #: components/app/interface/settings/user/Accessibility.tsx
-msgid "Embeded Gif's will only play when the mouse hovers over them."
+msgid "Embedded GIFs will only play when the mouse hovers over them or in the image modal."
 msgstr ""
 
 #: components/app/interface/settings/server/emojis/EmojiList.tsx
@@ -1936,6 +2047,14 @@ msgstr ""
 msgid "Expand post"
 msgstr ""
 
+#: components/modal/modals/CreateInvite.tsx
+msgid "Expire After"
+msgstr ""
+
+#: components/app/interface/settings/server/invites/ListServerInvites.tsx
+msgid "Expires"
+msgstr ""
+
 #: components/modal/modals/LinkWarning.tsx
 msgid "External links can be dangerous!"
 msgstr "Ulkoiset linkit voivat olla vaarallisia!"
@@ -1974,7 +2093,7 @@ msgstr ""
 
 #: components/app/menus/MessageContextMenu.tsx
 #: components/ui/components/utils/GifEmbed.tsx
-msgid "Favourite Gif"
+msgid "Favourite GIF"
 msgstr ""
 
 #: components/ui/components/features/messaging/composition/picker/EmojiPicker.tsx
@@ -2119,6 +2238,10 @@ msgstr ""
 msgid "Get the desktop app for Windows, macOS and Linux and keep your conversations one click away."
 msgstr ""
 
+#: components/app/menus/shared/GifboxContextMenu.tsx
+msgid "Gifbox Admin Panel"
+msgstr ""
+
 #: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
 msgid "Gifbox is our own GIF service, so you can keep sharing GIFs right here on Stoat."
 msgstr ""
@@ -2158,6 +2281,9 @@ msgstr "Mene omiin tiliasetuksiin vaihtamaan käyttäjänimesi"
 #: src/interface/Home.tsx
 msgid "Go to the Stoat Lounge"
 msgstr "Mene Stoatin Loungeen"
+
+#~ msgid "Go to the testers server"
+#~ msgstr "Mene testaajien palvelimeen"
 
 #: components/modal/modals/Onboarding.tsx
 msgid "Good"
@@ -2205,6 +2331,9 @@ msgstr ""
 msgid "Hear other people and see their video"
 msgstr "Voi kuulla muita käyttäjiä ja nähdä heidän videokuvansa"
 
+#~ msgid "Hello!"
+#~ msgstr "Hei!"
+
 #: components/auth/src/AuthPage.tsx
 msgid "Help"
 msgstr ""
@@ -2221,9 +2350,18 @@ msgstr "Auttoi kääntämään Stoatia"
 msgid "Here is your invite code:"
 msgstr ""
 
+#. placeholder {0}: link()
+#: components/modal/modals/CreateInvite.tsx
+#~ msgid "Here is your new invite code: <0>{0}</0>"
+#~ msgstr "Tässä on uusi kutsukoodisi: <0>{0}</0>"
+
 #: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
 msgid "Hide others"
 msgstr ""
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
+#~ msgid "Hide Others"
+#~ msgstr ""
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
 msgid "Hide people without video"
@@ -2274,6 +2412,10 @@ msgstr ""
 msgid "Idle"
 msgstr "Toimeton"
 
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "If disabled, the Send Message button will only appear on mobile"
+msgstr ""
+
 #: components/modal/modals/ReportContent.tsx
 msgid "Illegal hacking or cracking"
 msgstr "Laiton hakkerointi tai krakkerointi"
@@ -2288,6 +2430,14 @@ msgstr ""
 
 #: src/interface/Friends.tsx
 msgid "Incoming"
+msgstr ""
+
+#: components/app/interface/settings/user/keybinds/Keybinds.tsx
+msgid "Input mode"
+msgstr ""
+
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Input Mode"
 msgstr ""
 
 #: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
@@ -2311,6 +2461,10 @@ msgstr ""
 msgid "Install"
 msgstr ""
 
+#: src/Interface.tsx
+msgid "Install update"
+msgstr ""
+
 #: components/app/interface/settings/InstallInstructions.tsx
 msgid "Installing Stoat only takes a few taps. We'll guide you through it."
 msgstr ""
@@ -2330,6 +2484,10 @@ msgstr "Käyttöliittymän fontti"
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "Invisible"
 msgstr "Näkymätön"
+
+#: src/interface/Home.tsx
+#~ msgid "Invite all of your friends, some cool bots, and throw a big party."
+#~ msgstr "Kutsu kaikki ystäväsi, muutama botti, ja aloita juhlat."
 
 #: components/app/interface/settings/user/bots/ViewBot.tsx
 msgid "Invite Bot"
@@ -2399,10 +2557,18 @@ msgstr "Liity Stoat Loungeen"
 msgid "Join the voice channel"
 msgstr "Liity puhekanavalle"
 
+#: components/app/interface/settings/user/voice/VoiceChannelOptions.tsx
+msgid "Join voice channels with a double click"
+msgstr ""
+
 #: components/ui/components/features/messaging/elements/Invite.tsx
 #: components/ui/components/features/profiles/ProfileJoined.tsx
 msgid "Joined"
 msgstr "Liittyi"
+
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Jump to latest messages"
+msgstr ""
 
 #: components/ui/components/features/messaging/bars/JumpToBottom.tsx
 msgid "Jump to present"
@@ -2415,6 +2581,10 @@ msgstr "Hyppää alkuun"
 #: components/modal/modals/ChannelToggleMature.tsx
 msgid "Keep as is"
 msgstr "Säilytä sellaisenaan"
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Keybinds"
+msgstr ""
 
 #: components/modal/modals/KickMember.tsx
 msgid "Kick"
@@ -2569,10 +2739,17 @@ msgstr ""
 msgid "Locked"
 msgstr ""
 
+#: components/app/interface/settings/server/roles/ServerRoleOverview.tsx
+msgid "Locked role"
+msgstr ""
+
 #: components/auth/src/AuthPage.tsx
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Log in"
 msgstr ""
+
+#~ msgid "Log In"
+#~ msgstr "Kirjaudu sisään"
 
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Log in to pick up right where you left off."
@@ -2594,6 +2771,9 @@ msgstr "Kirjaudu ulos muista istunnoista"
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Logging you in…"
 msgstr ""
+
+#~ msgid "Login"
+#~ msgstr "Kirjaudu sisään"
 
 #: components/app/interface/settings/user/Sessions.tsx
 msgid "Logs you out of all sessions except this device."
@@ -2681,6 +2861,10 @@ msgstr "Merkkaa lukemattomaksi"
 msgid "Mark folder as read"
 msgstr ""
 
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Mark server as read"
+msgstr ""
+
 #: components/modal/modals/ChannelToggleMature.tsx
 msgid "Mark this channel as mature?"
 msgstr "Merkkaa tämä kanava vain aikuisille tarkoitetuksi?"
@@ -2688,6 +2872,14 @@ msgstr "Merkkaa tämä kanava vain aikuisille tarkoitetuksi?"
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Masquerade"
 msgstr "Naamio"
+
+#: components/modal/modals/CreateInvite.tsx
+msgid "Max Uses"
+msgstr ""
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
+#~ msgid "Maximize call window"
+#~ msgstr ""
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 #: components/app/interface/settings/ServerSettings.tsx
@@ -2749,6 +2941,14 @@ msgstr "Viestiä ei ole ladattu, klikkaa hypätäksesi"
 #: components/app/interface/settings/user/notifications/Sounds.tsx
 msgid "Message received"
 msgstr ""
+
+#: components/app/interface/settings/user/notifications/Sounds.tsx
+#~ msgid "Message Received"
+#~ msgstr "Viesti vastaanotettu"
+
+#: components/app/interface/settings/user/notifications/Sounds.tsx
+#~ msgid "Message Sent"
+#~ msgstr "Viesti lähetetty"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Message Size"
@@ -2900,6 +3100,10 @@ msgstr "Omat bottini"
 msgid "Name"
 msgstr "Nimi"
 
+#: components/app/interface/settings/user/keybinds/Keybinds.tsx
+msgid "Navigation"
+msgstr ""
+
 #: src/interface/home/Timeline.tsx
 msgid "Nenhum canal de fórum por aqui ainda."
 msgstr ""
@@ -2911,6 +3115,11 @@ msgstr ""
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Neutral"
 msgstr "Neutraali"
+
+#: components/app/interface/settings/server/invites/ListServerInvites.tsx
+#: components/modal/modals/CreateInvite.tsx
+msgid "Never"
+msgstr ""
 
 #: src/interface/channels/forum/ForumChannel.tsx
 msgid "New"
@@ -2967,6 +3176,14 @@ msgstr ""
 msgid "Newest"
 msgstr ""
 
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Next channel"
+msgstr ""
+
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Next server"
+msgstr ""
+
 #: components/modal/modals/ServerIdentity.tsx
 msgid "Nickname"
 msgstr "Nimimerkki"
@@ -2993,6 +3210,10 @@ msgstr ""
 
 #: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
 msgid "No GIFs found"
+msgstr ""
+
+#: components/modal/modals/CreateInvite.tsx
+msgid "No limit"
 msgstr ""
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsOverview.tsx
@@ -3045,6 +3266,22 @@ msgstr "Normaali"
 msgid "Not of minimum age to use the platform"
 msgstr "Ei tarpeeksi ikää käyttääkseen alustaa"
 
+#: components/app/interface/settings/user/keybinds/KeybindRow.tsx
+msgid "not set"
+msgstr ""
+
+#: components/app/interface/settings/user/keybinds/KeybindRow.tsx
+msgid "Not set"
+msgstr ""
+
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Not set, pick a key in Keybinds"
+msgstr ""
+
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Not set, your mic stays off until you pick a key in Keybinds"
+msgstr ""
+
 #: src/interface/channels/voice/musicbox/VolumeMusicBox.tsx
 msgid "Nothing is playing right now."
 msgstr ""
@@ -3061,6 +3298,7 @@ msgstr ""
 msgid "Nothing to share here."
 msgstr ""
 
+#: components/app/interface/settings/user/Accessibility.tsx
 #: components/app/interface/settings/UserSettings.tsx
 #: components/app/menus/ServerContextMenu.tsx
 #: components/app/menus/shared/NotificationContextMenu.tsx
@@ -3138,8 +3376,8 @@ msgstr "Paikalla"
 msgid "Only mentions will notify you"
 msgstr "Vain maininnat ilmoittavat sinulle"
 
-#: components/app/interface/settings/user/Accessibility.tsx
-msgid "Only play GIFs when mouse hovers over"
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Only send audio while you hold a key down"
 msgstr ""
 
 #: components/modal/modals/Invite.tsx
@@ -3159,9 +3397,17 @@ msgstr "Avaa kanavan asetukset"
 msgid "Open file"
 msgstr "Avaa tiedosto"
 
+#: components/app/menus/shared/GifboxContextMenu.tsx
+msgid "Open in Gifbox"
+msgstr ""
+
 #: components/app/menus/ServerContextMenu.tsx
 msgid "Open server settings"
 msgstr "Avaa palvelimen asetukset"
+
+#: src/interface/Home.tsx
+#~ msgid "Open settings"
+#~ msgstr "Avaa asetukset"
 
 #: components/app/interface/settings/InstallInstructions.tsx
 msgid "Open this page in Chrome"
@@ -3285,9 +3531,20 @@ msgstr ""
 msgid "Please confirm this action using the selected method."
 msgstr "Vahvista tämä toimenpide valitulla menetelmällä."
 
+#: components/modal/modals/AddFriend.tsx
+msgid "Please enter a username and a 4-digit tag."
+msgstr ""
+
+#: components/modal/modals/AddFriend.tsx
+msgid "Please enter a username."
+msgstr ""
+
 #: components/auth/src/flows/Form.tsx
 msgid "Please enter your email."
 msgstr "Anna sähköpostiosoitteesi."
+
+#~ msgid "Please log in again."
+#~ msgstr "Kirjaudu sisään uudelleen."
 
 #: components/modal/modals/MFARecovery.tsx
 msgid "Please save these to a safe location."
@@ -3317,6 +3574,14 @@ msgstr ""
 msgid "Powered by RNNoise"
 msgstr ""
 
+#: components/app/interface/settings/user/keybinds/KeybindRow.tsx
+msgid "Press a key, Escape to cancel or Backspace to clear"
+msgstr ""
+
+#: components/app/interface/settings/user/keybinds/KeybindRow.tsx
+msgid "Press a key…"
+msgstr ""
+
 #: components/app/interface/settings/InstallInstructions.tsx
 msgid "Press the"
 msgstr ""
@@ -3326,8 +3591,16 @@ msgstr ""
 msgid "Preview"
 msgstr ""
 
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Previous channel"
+msgstr ""
+
 #: components/modal/modals/QuickSwitch.tsx
 msgid "PREVIOUS CHANNELS"
+msgstr ""
+
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Previous server"
 msgstr ""
 
 #: components/app/interface/settings/UserSettings.tsx
@@ -3338,6 +3611,9 @@ msgstr ""
 #: components/auth/src/flows/FlowCreate.tsx
 msgid "Privacy policy"
 msgstr ""
+
+#~ msgid "Privacy Policy"
+#~ msgstr "Tietosuojakäytäntö"
 
 #: components/markdown/plugins/anchors.tsx
 msgid "Private Channel"
@@ -3356,6 +3632,10 @@ msgstr "Profiili"
 msgid "Profile Bio"
 msgstr "Profiilin kuvaus"
 
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Profile Picture shape"
+msgstr ""
+
 #: components/modal/modals/ReportContent.tsx
 msgid "Promotes harm"
 msgstr "Edistää haittaa"
@@ -3371,6 +3651,31 @@ msgstr "Annettu sähköposti tai salasana on väärä."
 
 #: components/modal/modals/CreateForumPost.tsx
 msgid "Publish"
+msgstr ""
+
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Push to mute"
+msgstr ""
+
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Push to talk"
+msgstr ""
+
+#: components/app/interface/settings/user/keybinds/Keybinds.tsx
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Push to Talk"
+msgstr ""
+
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Push to talk only works while Stoat is focused until you allow Accessibility access"
+msgstr ""
+
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Push to Talk Release Delay"
+msgstr ""
+
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Quick switcher"
 msgstr ""
 
 #: src/interface/channels/forum/MarkdownComposer.tsx
@@ -3461,6 +3766,13 @@ msgstr "Palautuskoodit"
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Reduced"
 msgstr "Vähennetty"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Reduced Motion"
+msgstr ""
+
+#~ msgid "Register"
+#~ msgstr "Rekisteröidy"
 
 #: components/modal/modals/AddBot.tsx
 msgid "Registered since <0/>"
@@ -3580,6 +3892,10 @@ msgstr "Vastataan käyttäjälle"
 msgid "Report"
 msgstr "Ilmoita"
 
+#: components/app/menus/shared/GifboxContextMenu.tsx
+msgid "Report GIF"
+msgstr ""
+
 #: components/app/menus/MessageContextMenu.tsx
 msgid "Report message"
 msgstr "Ilmoita viesti"
@@ -3627,6 +3943,11 @@ msgstr "Nollaa salasana"
 msgid "Reset Recovery Codes"
 msgstr "Nollaa palautuskoodit"
 
+#. placeholder {0}: defaultSequence(props.action).length ? formatSequence(defaultSequence(props.action), isMac) : t`not set`
+#: components/app/interface/settings/user/keybinds/KeybindRow.tsx
+msgid "Reset to {0}"
+msgstr ""
+
 #: components/app/interface/settings/user/bots/ViewBot.tsx
 msgid "Reset Token"
 msgstr "Nollaa todennustunnus"
@@ -3638,6 +3959,11 @@ msgstr "Vastuullisesti paljastetut tietoturvaongelmat"
 #: components/app/interface/desktop/Titlebar.tsx
 msgid "Restart and update"
 msgstr ""
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardActions.tsx
+#: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
+#~ msgid "Restore call window"
+#~ msgstr ""
 
 #: components/app/menus/DraftMessageContextMenu.tsx
 msgid "Retry sending"
@@ -3680,6 +4006,10 @@ msgstr "Roolit"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsOverview.tsx
 msgid "Roles with No Overrides"
+msgstr ""
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Rounded"
 msgstr ""
 
 #: components/app/interface/settings/channel/Overview.tsx
@@ -3795,6 +4125,10 @@ msgstr "Valitse äänen sisääntulo"
 #: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
 msgid "Select audio output"
 msgstr "Valitse äänen ulostulo"
+
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Select input mode"
+msgstr ""
 
 #: components/modal/modals/CreateGroup.tsx
 msgid "Select members to add"
@@ -3971,9 +4305,17 @@ msgstr "Voi jakaa kameran tai näytön puhelussa"
 msgid "Share screen"
 msgstr ""
 
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Sharp"
+msgstr ""
+
 #: components/app/interface/settings/user/Native.tsx
 msgid "Show corrections and suggestions as you type."
 msgstr "Näytä korjauksia ja ehdotuksia kun kirjoitat."
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
+#~ msgid "Show Others"
+#~ msgstr ""
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
 msgid "Show others at the bottom"
@@ -3984,12 +4326,22 @@ msgid "Show people without video"
 msgstr ""
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-msgid "Show send message button"
-msgstr "Näytä lähetä viesti -painike"
+#~ msgid "Show send message button"
+#~ msgstr "Näytä lähetä viesti -painike"
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardActions.tsx
 msgid "Show the border on my screen"
 msgstr ""
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Show unread conversations in server list"
+msgstr ""
+
+#~ msgid "Sign into Stoat"
+#~ msgstr "Kirjaudu sisään Stoatiin"
+
+#~ msgid "Sign Up"
+#~ msgstr "Rekisteröidy"
 
 #: components/app/interface/channels/text/Message.tsx
 msgid "Silent"
@@ -4140,6 +4492,9 @@ msgstr "Stoat-työpöytäsovellus"
 msgid "Stoat Founder"
 msgstr "Stoatin Perustaja"
 
+#~ msgid "Stoat is one of the best ways to stay connected with your friends and community, anywhere, anytime."
+#~ msgstr "Stoat on yksi parhaista tavoista pysyä yhteydessä ystäviisi ja yhteisöihisi missä vain, milloin vain."
+
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 msgid "Stoat rocks!"
 msgstr ""
@@ -4179,6 +4534,18 @@ msgstr ""
 #: components/ui/components/features/voice/callCard/VoiceCallCardActions.tsx
 msgid "Stop sharing"
 msgstr ""
+
+#: src/interface/navigation/channels/ViewAsBanner.tsx
+msgid "Stop viewing"
+msgstr ""
+
+#: components/app/interface/settings/user/notifications/Sounds.tsx
+#~ msgid "Stream End"
+#~ msgstr ""
+
+#: components/app/interface/settings/user/notifications/Sounds.tsx
+#~ msgid "Stream Start"
+#~ msgstr ""
 
 #: src/interface/channels/forum/MarkdownComposer.tsx
 msgid "Strikethrough"
@@ -4236,6 +4603,10 @@ msgstr "Järjestelmä"
 msgid "System message channels"
 msgstr "Järjestelmän viestikanavat"
 
+#: components/modal/modals/AddFriend.tsx
+msgid "Tag"
+msgstr ""
+
 #: components/app/interface/settings/channel/ForumSettings.tsx
 #: components/modal/modals/CreateForumPost.tsx
 msgid "Tags"
@@ -4277,6 +4648,9 @@ msgstr "Voi estää alempiasemaisten jäsenten vuorovaikutuksen väliaikaisesti"
 #: components/auth/src/AuthPage.tsx
 msgid "Terms"
 msgstr ""
+
+#~ msgid "Terms of Service"
+#~ msgstr "Käyttöehdot"
 
 #: components/modal/modals/CreateChannel.tsx
 msgid "Text Channel"
@@ -4333,6 +4707,10 @@ msgstr ""
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
 msgid "The soundboard is only available in servers"
+msgstr ""
+
+#: components/modal/modals/AddFriend.tsx
+msgid "The tag must be exactly 4 digits."
 msgstr ""
 
 #: components/i18n/errors.tsx
@@ -4443,6 +4821,14 @@ msgstr "Tämä salasana on aiemmin esiintynyt tietoturvavuodoissa, käytä toist
 msgid "This post is locked. No new comments."
 msgstr ""
 
+#: src/interface/channels/text/TextChannel.tsx
+msgid "This role can't read the message history in this channel."
+msgstr ""
+
+#: src/interface/ServerHome.tsx
+msgid "This role can't see any channels."
+msgstr ""
+
 #: components/app/interface/settings/server/Overview.tsx
 msgid "This server is about..."
 msgstr "Tämä palvelin käsittelee..."
@@ -4514,9 +4900,17 @@ msgstr ""
 msgid "Todas as versões publicadas, incluindo as anteriores."
 msgstr ""
 
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Toggle deafen"
+msgstr ""
+
 #: src/interface/common/CommonHeader.tsx
 msgid "Toggle main sidebar"
 msgstr "Näytä/piilota pääsivupalkki"
+
+#: components/app/interface/settings/user/keybinds/labels.tsx
+msgid "Toggle mute"
+msgstr ""
 
 #: components/app/interface/settings/user/bots/ViewBot.tsx
 msgid "Token copied to clipboard"
@@ -4596,7 +4990,7 @@ msgstr ""
 
 #: components/app/menus/MessageContextMenu.tsx
 #: components/ui/components/utils/GifEmbed.tsx
-msgid "Unfavourite Gif"
+msgid "Unfavourite GIF"
 msgstr ""
 
 #: components/ui/components/design/LoadingScreen.tsx
@@ -4672,6 +5066,14 @@ msgstr "Ei-toivottu mainonta tai roskaposti"
 msgid "Until I turn it back on"
 msgstr "Kunnes laitan sen takaisin päälle"
 
+#: components/app/interface/settings/user/_AccountCard.tsx
+msgid "Update available"
+msgstr ""
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Update available, click to reload"
+msgstr ""
+
 #: src/interface/home/AppDesktop.tsx
 msgid "Update ready"
 msgstr ""
@@ -4703,6 +5105,10 @@ msgstr ""
 #: src/interface/channels/forum/ForumChannel.tsx
 #: src/interface/channels/forum/ForumThread.tsx
 msgid "Upvote"
+msgstr ""
+
+#: components/modal/modals/AvatarRadius.tsx
+msgid "Use"
 msgstr ""
 
 #: components/modal/modals/JoinServer.tsx
@@ -4746,6 +5152,10 @@ msgstr "Käyttäjä rikkoi sääntöjä…"
 msgid "User Joined"
 msgstr "Käyttäjä Liittyi"
 
+#: components/app/interface/settings/user/notifications/Sounds.tsx
+#~ msgid "User Joined Call"
+#~ msgstr "Käyttäjä liittyi puheluun"
+
 #: components/app/interface/settings/server/Overview.tsx
 msgid "User Kicked"
 msgstr "Käyttäjä potkittu"
@@ -4753,6 +5163,10 @@ msgstr "Käyttäjä potkittu"
 #: components/app/interface/settings/server/Overview.tsx
 msgid "User Left"
 msgstr "Käyttäjä poistui"
+
+#: components/app/interface/settings/user/notifications/Sounds.tsx
+#~ msgid "User Left Call"
+#~ msgstr "Käyttäjä poistui puhelusta"
 
 #: components/app/interface/settings/ServerSettings.tsx
 msgid "User Management"
@@ -4770,6 +5184,10 @@ msgstr "Käyttäjäasetukset"
 msgid "User's profile has inappropriate content"
 msgstr "Käyttäjän profiili sisältää asiatonta sisältöä"
 
+#: components/modal/modals/AddFriend.tsx
+msgid "username"
+msgstr ""
+
 #: components/app/interface/settings/user/Account.tsx
 #: components/auth/src/flows/Form.tsx
 #: components/modal/modals/AddFriend.tsx
@@ -4781,8 +5199,8 @@ msgid "Username"
 msgstr "Käyttäjätunnus"
 
 #: components/modal/modals/AddFriend.tsx
-msgid "username#1234"
-msgstr "käyttäjä#1234"
+#~ msgid "username#1234"
+#~ msgstr "käyttäjä#1234"
 
 #: components/modal/modals/ChannelToggleMature.tsx
 msgid "Users will be asked to confirm their age before joining this channel."
@@ -4795,6 +5213,10 @@ msgstr "Käyttäjien täytyy vahvistaa ikänsä ennen kanavan avaamista."
 #: components/modal/modals/ChannelToggleMature.tsx
 msgid "Users will no longer be asked to confirm their age before joining this channel.<0/> Please ensure the content is appropriate for all ages."
 msgstr "Käyttäjien ei enää täydy vahvistaa ikäänsä ennen kanavalle liittymistä.<0/> Varmistathan, että sisältö on sopivaa kaikenikäisille."
+
+#: components/app/interface/settings/server/invites/ListServerInvites.tsx
+msgid "Uses"
+msgstr ""
 
 #: src/interface/home/Timeline.tsx
 msgid "Ver os recentes"
@@ -4828,6 +5250,10 @@ msgstr "Versio:"
 msgid "Video"
 msgstr "Video"
 
+#: components/modal/modals/ViewAsRole.tsx
+msgid "View"
+msgstr ""
+
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "View Channel"
 msgstr "Kanavan tarkastelu"
@@ -4844,6 +5270,9 @@ msgstr ""
 msgid "View members"
 msgstr "Näytä jäsenet"
 
+#~ msgid "View older updates"
+#~ msgstr "Näytä vanhemmat päivitykset"
+
 #: src/interface/channels/ChannelHeader.tsx
 msgid "View pinned messages"
 msgstr "Näytä kiinnitetyt viestit"
@@ -4852,8 +5281,26 @@ msgstr "Näytä kiinnitetyt viestit"
 msgid "View Recovery Codes"
 msgstr "Näytä palautuskoodit"
 
+#: components/modal/modals/ViewAsRole.tsx
+msgid "View server as"
+msgstr ""
+
+#: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
+#: components/app/interface/settings/server/roles/ServerRoleOverview.tsx
+msgid "View server as role"
+msgstr ""
+
 #: components/ui/components/design/LoadingScreen.tsx
 msgid "View status page"
+msgstr ""
+
+#. placeholder {0}: names()
+#: src/interface/navigation/channels/ViewAsBanner.tsx
+msgid "Viewing as {0}"
+msgstr ""
+
+#: src/interface/navigation/channels/ViewAsBanner.tsx
+msgid "Viewing as no roles"
 msgstr ""
 
 #: components/ui/components/features/messaging/bars/JumpToBottom.tsx
@@ -4869,6 +5316,7 @@ msgid "Você já está usando o aplicativo para computador. Os links abaixo serv
 msgstr ""
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
+#: components/app/interface/settings/user/keybinds/Keybinds.tsx
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Voice"
 msgstr "Ääni"
@@ -4877,9 +5325,18 @@ msgstr "Ääni"
 msgid "Voice & Video"
 msgstr ""
 
+#: components/app/interface/settings/user/keybinds/Keybinds.tsx
+#: components/app/interface/settings/user/voice/InputModeOptions.tsx
+msgid "Voice Activity"
+msgstr ""
+
 #: components/modal/modals/CreateChannel.tsx
 msgid "Voice Channel"
 msgstr "Puhekanava"
+
+#: components/app/interface/settings/user/voice/VoiceChannelOptions.tsx
+msgid "Voice Channels"
+msgstr ""
 
 #: src/interface/navigation/channels/VoiceDock.tsx
 msgid "Voice connected"
@@ -4940,6 +5397,12 @@ msgstr "Webhookit"
 msgid "Welcome back"
 msgstr ""
 
+#~ msgid "Welcome to"
+#~ msgstr "Tervetuloa"
+
+#~ msgid "Welcome!"
+#~ msgstr "Tervetuloa!"
+
 #: components/modal/modals/Changelog.tsx
 msgid "What's new"
 msgstr ""
@@ -4964,6 +5427,9 @@ msgstr ""
 #: components/ui/components/features/voice/callCard/VoiceCallCardPreview.tsx
 msgid "with {0}"
 msgstr ""
+
+#~ msgid "With {0}"
+#~ msgstr "{0}n kanssa"
 
 #. placeholder {0}: names.length
 #: components/ui/components/features/voice/callCard/VoiceCallCardPreview.tsx
@@ -5027,6 +5493,13 @@ msgstr "Sinut on bannattu palvelimelta."
 msgid "You are timed out and can't send messages right now."
 msgstr ""
 
+#: src/interface/Home.tsx
+#~ msgid "You can also click the gear icon in the bottom left."
+#~ msgstr "Voit myös painaa hammaspyöräkuvaketta alavasemmalla."
+
+#~ msgid "You can also right-click the user icon in the top left, or left click it if you're already home."
+#~ msgstr "Voit myös napsauttaa oikealla klikkauksella vasemmassa yläkulmassa olevaa käyttäjäkuvaketta, tai napsauttaa sitä vasemmalla klikkauksella, jos olet jo kotona."
+
 #: components/modal/modals/DeleteChannel.tsx
 msgid "You can re-open it later, but it will disappear on both sides."
 msgstr "Voit avata sen myöhemmin uudelleen, mutta se katoaa molemmin puolin."
@@ -5045,6 +5518,10 @@ msgstr ""
 msgid "You can't be in more than {0} servers, please leave one and try again."
 msgstr "Et voi olla yli {0} palvelimella, kokeile lähteä yhdeltä ja yritä uudelleen."
 
+#: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
+msgid "You can't edit this role because it's at or above your highest role."
+msgstr ""
+
 #. placeholder {0}: err.max
 #: components/i18n/errors.tsx
 msgid "You can't have more than {0} channels on this server."
@@ -5054,6 +5531,14 @@ msgstr "Et voi ylittää tämän palvelimen kanavien maksimimäärää ({0})."
 #: components/i18n/errors.tsx
 msgid "You can't have more than {0} emojis on this server."
 msgstr "Et voi ylittää tämän palvelimen emojien maksimimäärää ({0})."
+
+#: components/i18n/errors.tsx
+msgid "You can't make changes while viewing as a role."
+msgstr ""
+
+#: components/app/interface/settings/server/roles/ServerRoleOverview.tsx
+msgid "You can't move or edit roles at or above your highest role, but you can view them."
+msgstr ""
 
 #: components/ui/components/features/voice/callCard/ParticipantTile.tsx
 msgid "You cannot draw here"
@@ -5141,6 +5626,9 @@ msgstr "Tämä käyttäjä on mykistetty."
 msgid "You need permission to speak in this channel to draw. Ask a moderator."
 msgstr ""
 
+#~ msgid "You were logged out!"
+#~ msgstr "Sinut on kirjattu ulos!"
+
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "You will not receive any notifications"
 msgstr "Et saa mitään ilmoituksia"
@@ -5162,6 +5650,10 @@ msgstr "Olet jo osa tätä ryhmää."
 #: components/modal/modals/Invite.tsx
 msgid "You're already part of this server."
 msgstr "Olet jo tämän palvelimen jäsen."
+
+#: components/ui/components/features/messaging/composition/MessageBox.tsx
+msgid "You're viewing as a role, so messages can't be sent."
+msgstr ""
 
 #: components/i18n/errors.tsx
 msgid "You've already sent a request to this user."

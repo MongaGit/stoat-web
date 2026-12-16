@@ -8,7 +8,7 @@ import { styled } from "styled-system/jsx";
 
 import { useClientLifecycle } from "@revolt/client";
 import { State, TransitionType } from "@revolt/client/Controller";
-import { Button, Ripple, Symbol, typography } from "@revolt/ui";
+import { IconButton, Ripple, Symbol, typography } from "@revolt/ui";
 
 import Wordmark from "../../../../public/assets/web/wordmark.svg?component-solid";
 import { pendingUpdate } from "../../../../src/serviceWorkerInterface";
@@ -25,8 +25,8 @@ export function Titlebar() {
     // `?.` a exceção derruba a renderização inteira e a janela fica preta.
     (isNative && window.desktopConfig.get()?.windowState?.isMaximised) ?? false,
   );
-  const { lifecycle } = useClientLifecycle();
   const { t } = useLingui();
+  const { lifecycle } = useClientLifecycle();
   // Atualizacao do app desktop baixada e esperando reinicio: seta verde,
   // como a do Discord (for-desktop/src/native/atualizacao.ts).
   const atualizacao = useAtualizacaoDoDesktop();
@@ -127,15 +127,28 @@ export function Titlebar() {
                 </Match>
               </Switch>
               <Show when={pendingUpdate()}>
-                {" "}
                 <div
                   style={{
                     "-webkit-app-region": "no-drag",
                   }}
                 >
-                  <Button size="sm" onPress={pendingUpdate()}>
-                    Update
-                  </Button>
+                  <IconButton
+                    onPress={pendingUpdate()}
+                    aria-label={t`Update available, click to reload`}
+                    use:floating={{
+                      tooltip: {
+                        placement: "bottom",
+                        content: t`Update available, click to reload`,
+                      },
+                    }}
+                  >
+                    <Symbol
+                      size={16}
+                      style={{ color: "var(--md-sys-color-tertiary)" }}
+                    >
+                      update
+                    </Symbol>
+                  </IconButton>
                 </div>
               </Show>
             </DragHandle>

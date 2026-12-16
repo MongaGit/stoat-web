@@ -9,7 +9,7 @@ import {
 } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
-import { ForumPost } from "stoat.js";
+import { ForumPost } from "@stoat/lib";
 import { styled } from "styled-system/jsx";
 
 import { useModals } from "@revolt/modal";

@@ -6,7 +6,6 @@ import { BiLogosWindows } from "solid-icons/bi";
 import { FaBrandsLinux } from "solid-icons/fa";
 import { styled } from "styled-system/jsx";
 
-
 import {
   DOWNLOAD_APPIMAGE,
   DOWNLOAD_ARCH,
@@ -14,7 +13,7 @@ import {
   DOWNLOAD_RELEASES,
   DOWNLOAD_WINDOWS,
 } from "@revolt/common";
-import { CategoryButton, Column, Text, Symbol } from "@revolt/ui";
+import { CategoryButton, Column, Symbol, Text } from "@revolt/ui";
 
 /**
  * Sistema operacional de quem está acessando, para destacar o instalador certo.
@@ -144,7 +143,11 @@ export function DownloadApp() {
       </Show>
 
       <CategoryButton.Group>
-        <Link href={DOWNLOAD_RELEASES} target="_blank" rel="noopener noreferrer">
+        <Link
+          href={DOWNLOAD_RELEASES}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <CategoryButton
             action="external"
             ignoreClick

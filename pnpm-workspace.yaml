@@ -1,6 +1,5 @@
 packages:
   - packages/client
-  - packages/stoat.js
   - packages/stoat-api
   - packages/solid-livekit-components
 allowBuilds:
@@ -22,7 +21,8 @@ nodeLinker: isolated
 # only sees this repo's context.
 overrides:
   "prettier": "^3.8.1"
-  "solid-js": "1.9.14"
+  "solid-js": "1.9.20"
+  # our fork of stoat-api (tipos das rotas nossas: fórum, soundboard, MusicBox, OIDC)
   "stoat-api": "workspace:*"
   # solid-dnd-directive pins an old version
   # newer versions support scrolling ancestors in DOM

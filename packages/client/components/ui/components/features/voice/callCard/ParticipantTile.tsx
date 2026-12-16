@@ -46,7 +46,7 @@ export function ParticipantTile(props: TileProps) {
   const voice = useVoice();
   const participant = useEnsureParticipant();
   const track = useTrackRefContext();
-  const user = useUser(participant.identity);
+  const user = useUser(participant().identity);
   const { t } = useLingui();
   const { openModal } = useModals();
 
@@ -84,7 +84,7 @@ export function ParticipantTile(props: TileProps) {
   const podeDesenhar = () =>
     isScreenShare() &&
     !user().user?.self &&
-    !!voice.anotacao()?.liberadoPor().includes(participant.identity);
+    !!voice.anotacao()?.liberadoPor().includes(participant().identity);
 
   /**
    * Por que o meu traco nao sairia daqui, ou nada se ele sair.
@@ -99,31 +99,28 @@ export function ParticipantTile(props: TileProps) {
       ? undefined
       : t`You need permission to speak in this channel to draw. Ask a moderator.`;
 
-  const isMuted = useIsMuted({
-    participant,
-    source: Track.Source.Microphone,
+  const getTrackRef = (source: Track.Source) => () => ({
+    participant: participant(),
+    source,
   });
 
-  const isScreenShareAudioMuted = useIsMuted({
-    participant,
-    source: Track.Source.ScreenShareAudio,
-  });
+  const isMuted = useIsMuted(getTrackRef(Track.Source.Microphone));
 
-  const isRemoteScreenShareMuted = useIsMuted({
-    participant,
-    source: Track.Source.ScreenShare,
-  });
+  const isScreenShareAudioMuted = useIsMuted(
+    getTrackRef(Track.Source.ScreenShareAudio),
+  );
 
-  const isVideoMuted = useIsMuted({
-    participant,
-    source: Track.Source.Camera,
-  });
+  const isRemoteScreenShareMuted = useIsMuted(
+    getTrackRef(Track.Source.ScreenShare),
+  );
+
+  const isVideoMuted = useIsMuted(getTrackRef(Track.Source.Camera));
 
   const isVideo = () => !isVideoMuted();
-  const isScreenShare = () => track.source === Track.Source.ScreenShare;
+  const isScreenShare = () => track().source === Track.Source.ScreenShare;
   /** Se esta tela esta aberta numa janela propria */
   const destacada = () => {
-    const s = track.publication?.trackSid;
+    const s = track().publication?.trackSid;
     return !!s && temPopout(s);
   };
   const isSpeaking = useIsSpeaking(participant);
@@ -137,7 +134,7 @@ export function ParticipantTile(props: TileProps) {
             speaking: !isScreenShare() && isSpeaking(),
             video: isVideo() || isScreenShare(),
             fullscreen: voice.fullscreen(),
-            pinned: voice.isPinned(track),
+            pinned: voice.isPinned(track()),
             stage: props.stage,
           }) + (isScreenShare() ? " vc_tile group" : " vc_tile")
         }
@@ -145,7 +142,7 @@ export function ParticipantTile(props: TileProps) {
           // Armado, o clique pertence ao traco: sem esta guarda cada risco
           // fixaria e desfixaria o tile.
           if (armado()) return;
-          voice.togglePin(track);
+          voice.togglePin(track());
         }}
         // Duplo clique = tela cheia, como em player de video. Os dois
         // cliques do duplo alternam o pin duas vezes e voltam ao mesmo.
@@ -190,7 +187,7 @@ export function ParticipantTile(props: TileProps) {
               height: "100%",
               overflow: "hidden",
             }}
-            trackRef={track as TrackReference}
+            trackRef={track() as TrackReference}
             manageSubscription={true}
             ref={videoRef}
           />
@@ -219,7 +216,7 @@ export function ParticipantTile(props: TileProps) {
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
-                const s = track.publication?.trackSid;
+                const s = track().publication?.trackSid;
                 if (s) fecharPopout(s);
               }}
             >
@@ -233,11 +230,11 @@ export function ParticipantTile(props: TileProps) {
             <Row gap="md">
               <Show when={isScreenShare()}>
                 <BotaoDestacar
-                  track={track}
+                  track={track()}
                   nome={user().username}
                   origem={{
                     anotacao: () => voice.anotacao(),
-                    dono: participant.identity,
+                    dono: participant().identity,
                     minha: !!user().user?.self,
                     podePublicar: () => voice.podePublicarAnotacao(),
                   }}
@@ -245,7 +242,7 @@ export function ParticipantTile(props: TileProps) {
                     // A tela foi para a janela propria: some do palco daqui
                     // para nao assistir a mesma coisa duas vezes.
                     setArmado(false);
-                    if (voice.isPinned(track)) voice.togglePin(track);
+                    if (voice.isPinned(track())) voice.togglePin(track());
                   }}
                 />
               </Show>
@@ -268,7 +265,8 @@ export function ParticipantTile(props: TileProps) {
                     // Desenhar num tile pequeno da grade e inutil. Armar
                     // promove a tela ao palco; desarmar NAO desfixa, porque a
                     // pessoa costuma querer continuar vendo grande.
-                    if (novo && !voice.isPinned(track)) voice.togglePin(track);
+                    if (novo && !voice.isPinned(track()))
+                      voice.togglePin(track());
                   }}
                 />
               </Show>
@@ -280,7 +278,7 @@ export function ParticipantTile(props: TileProps) {
                 />
               ) : (
                 <VoiceStatefulUserIcons
-                  userId={participant.identity}
+                  userId={participant().identity}
                   muted={isMuted()}
                   camera={isVideo()}
                 />
@@ -517,8 +515,9 @@ export const tile = cva({
     borderRadius: "var(--borderRadius-lg)",
     cursor: "pointer",
 
-    color: "var(--md-sys-color-on-surface)",
-    background: "#0002",
+    color: "var(--md-sys-color-on-secondary-container)",
+    background:
+      "color-mix(in srgb, var(--md-sys-color-secondary-container), black 10%)",
 
     overflow: "hidden",
     outlineWidth: "3px",

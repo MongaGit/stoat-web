@@ -1,7 +1,7 @@
 import { Show } from "solid-js";
 
 import { Trans } from "@lingui/solid/macro";
-import { Server } from "stoat.js";
+import { Server } from "@stoat/lib";
 import { css } from "styled-system/css";
 
 import { useClient, useClientLifecycle } from "@revolt/client";
@@ -16,7 +16,7 @@ import pkg from "../../../../../../package.json";
 
 import { SettingsConfiguration } from ".";
 import InstallInstructions from "./InstallInstructions";
-import { AccountCard, BackCard } from "./user/_AccountCard";
+import { AccountCard, BackCard, UpdateCard } from "./user/_AccountCard";
 import Accessibility from "./user/Accessibility";
 import { MyAccount } from "./user/Account";
 import AdvancedSettings from "./user/Advanced";
@@ -24,6 +24,7 @@ import { AppearanceMenu } from "./user/appearance";
 import { MyBots, ViewBot } from "./user/bots";
 import { DownloadApp } from "./user/DownloadApp";
 import { Feedback } from "./user/Feedback";
+import { KeybindSettings } from "./user/keybinds/Keybinds";
 import { LanguageSettings } from "./user/Language";
 import Native from "./user/Native";
 import Notifications from "./user/notifications/Notifications";
@@ -68,10 +69,10 @@ const Config: SettingsConfiguration<{ server: Server }> = {
         return <MyAccount onClose={props.onClose} />;
       case "appearance":
         return <AppearanceMenu />;
-      case "accessibility":
-        return <Accessibility />;
       case "advanced":
         return <AdvancedSettings />;
+      case "accessibility":
+        return <Accessibility />;
       case "profile":
         return <EditProfile />;
       case "sessions":
@@ -94,6 +95,8 @@ const Config: SettingsConfiguration<{ server: Server }> = {
         return <Notifications isDesktop={!!window.native} />;
       case "install":
         return <InstallInstructions />;
+      case "keybinds":
+        return <KeybindSettings />;
       default:
         return null;
     }
@@ -116,6 +119,7 @@ const Config: SettingsConfiguration<{ server: Server }> = {
       prepend: (
         <Column gap="s">
           <BackCard onClose={onClose} />
+          <UpdateCard />
           <AccountCard />
           <div />
         </Column>
@@ -289,11 +293,11 @@ const Config: SettingsConfiguration<{ server: Server }> = {
               icon: <Symbol size={20}>notifications</Symbol>,
               title: <Trans>Notifications</Trans>,
             },
-            // {
-            //   id: "keybinds",
-            //   icon: <Symbol size={20}>keyboard</Symbol>,
-            //   title: t("app.settings.pages.keybinds.title"),
-            // },
+            {
+              id: "keybinds",
+              icon: <Symbol size={20}>keyboard</Symbol>,
+              title: <Trans>Keybinds</Trans>,
+            },
             {
               id: "language",
               icon: <Symbol size={20}>language</Symbol>,

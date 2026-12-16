@@ -6,6 +6,7 @@ import {
   createSignal,
   on,
   onCleanup,
+  untrack,
 } from "solid-js";
 
 import { addLongPressListener } from "./longPress";
@@ -27,10 +28,19 @@ export { floatingElements };
 
 /**
  * Register a new floating element
+ * Must be called inside a reactive owner, it is tracked until disposed
  * @param element element
  */
 export function registerFloatingElement(element: FloatingElement) {
-  setFloatingElements((elements) => [...elements, element]);
+  createEffect(() => {
+    if (!element.show()) return;
+
+    untrack(() => {
+      if (!floatingElements().includes(element)) {
+        setFloatingElements((elements) => [...elements, element]);
+      }
+    });
+  });
 }
 
 /**
@@ -38,9 +48,26 @@ export function registerFloatingElement(element: FloatingElement) {
  * @param element DOM Element
  */
 export function unregisterFloatingElement(element: HTMLElement) {
+  if (!untrack(floatingElements).some((entry) => entry.element === element)) {
+    return;
+  }
+
+  const removed: FloatingElement[] = [];
   setFloatingElements((elements) =>
-    elements.filter((entry) => entry.element !== element),
+    elements.filter((entry) => {
+      if (entry.element !== element) return true;
+      removed.push(entry);
+      return false;
+    }),
   );
+
+  // SolidJS <For> can keep stale snapshots of this list, so empty it out to make sure it no longer pins the detached elements
+  for (const entry of removed) {
+    entry.config = () => ({}) as Props;
+    entry.show = () => undefined;
+    entry.hide = () => {};
+    entry.element = null!;
+  }
 }
 
 /**
@@ -155,8 +182,45 @@ export function floating(element: HTMLElement, accessor: Accessor<Props>) {
   /**
    * Handle pointer leaving
    */
-  function onPointerLeave() {
+  function onPointerLeave(event: PointerEvent) {
+    // Touch leaves on lift, long press tooltips stay until the next tap instead
+    if (event.pointerType !== "touch") trigger("tooltip", false);
+  }
+
+  let touchActive = false;
+
+  function onTouchDown(event: PointerEvent) {
+    if (event.pointerType === "touch") touchActive = true;
+  }
+
+  function onTouchEnd() {
+    touchActive = false;
+  }
+
+  /**
+   * Show the tooltip from a long press and hide it on the next tap anywhere
+   */
+  function showFromLongPress() {
+    trigger("tooltip", true);
+    document.addEventListener("pointerdown", dismissLongPress, true);
+  }
+
+  function dismissLongPress() {
     trigger("tooltip", false);
+    document.removeEventListener("pointerdown", dismissLongPress, true);
+  }
+
+  /**
+   * Android fires a native contextmenu on long press, keep it from reaching the parent
+   */
+  function onTouchContextMenu(event: Event) {
+    const fromTouch =
+      touchActive || (event as PointerEvent).pointerType === "touch";
+    if (!fromTouch) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    showFromLongPress();
   }
 
   createEffect(
@@ -191,6 +255,26 @@ export function floating(element: HTMLElement, accessor: Accessor<Props>) {
             element.removeEventListener("pointerenter", onPointerEnter);
             element.removeEventListener("pointerleave", onPointerLeave);
           });
+
+          if (tooltip.longPress) {
+            element.addEventListener("pointerdown", onTouchDown);
+            element.addEventListener("pointerup", onTouchEnd);
+            element.addEventListener("pointercancel", onTouchEnd);
+            element.addEventListener("contextmenu", onTouchContextMenu);
+            onCleanup(addLongPressListener(element, showFromLongPress));
+
+            onCleanup(() => {
+              element.removeEventListener("pointerdown", onTouchDown);
+              element.removeEventListener("pointerup", onTouchEnd);
+              element.removeEventListener("pointercancel", onTouchEnd);
+              element.removeEventListener("contextmenu", onTouchContextMenu);
+              document.removeEventListener(
+                "pointerdown",
+                dismissLongPress,
+                true,
+              );
+            });
+          }
         }
       },
     ),

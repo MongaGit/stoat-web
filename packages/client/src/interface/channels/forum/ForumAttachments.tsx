@@ -1,6 +1,6 @@
 import { For, Show } from "solid-js";
 
-import { File } from "stoat.js";
+import { File } from "@stoat/lib";
 import { styled } from "styled-system/jsx";
 
 import { FileInfo, SizedContent } from "@revolt/ui";

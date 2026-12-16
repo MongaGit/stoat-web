@@ -2,6 +2,7 @@ import { createSignal, onMount } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 
+import type { NativeVoiceKeys } from "@revolt/rtc";
 import { CategoryButton, Checkbox, Column } from "@revolt/ui";
 import { Symbol } from "@revolt/ui/components/utils/Symbol";
 
@@ -85,10 +86,13 @@ declare global {
        * v1.9.0; versoes anteriores precisam ser atualizadas na mao.
        */
       atualizacao?: PonteDeAtualizacao;
+      voiceKeys?: NativeVoiceKeys;
     };
 
     desktopConfig: {
-      get(): DesktopConfig;
+      // Desktop config can be undefined when the app just starts
+      // Fix landing in for-desktop#352 but this undefined asserts handling it.
+      get(): DesktopConfig | undefined;
       set(config: Partial<DesktopConfig>): void;
       getAutostart(): Promise<boolean>;
       setAutostart(value: boolean): Promise<boolean>;
@@ -102,7 +106,9 @@ declare global {
 export default function Native() {
   const { t } = useLingui();
   const [autostart, setAutostart] = createSignal(false);
-  const [config, setConfig] = createSignal(window.desktopConfig.get());
+  // Type assertion is here because we can be certain the desktop config is
+  // defined by time the user gets to the settings page.
+  const [config, setConfig] = createSignal(window.desktopConfig.get()!);
   const {
     estado: atualizacao,
     status: statusDaAtualizacao,

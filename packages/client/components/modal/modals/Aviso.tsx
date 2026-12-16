@@ -5,7 +5,6 @@ import { styled } from "styled-system/jsx";
 
 import { Dialog, DialogProps, Symbol } from "@revolt/ui";
 
-
 import { Modals } from "../types";
 
 const Texto = styled("div", {

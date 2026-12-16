@@ -6,6 +6,7 @@ import { type ActiveModal } from ".";
 import { AddBotModal } from "./modals/AddBot";
 import { AddFriendModal } from "./modals/AddFriend";
 import { AddMembersToGroupModal } from "./modals/AddMembersToGroup";
+import { AvatarRadiusModal } from "./modals/AvatarRadius";
 import { AvisoModal } from "./modals/Aviso";
 import { BanMemberModal } from "./modals/BanMember";
 import { BanNonMemberModal } from "./modals/BanNonMember";
@@ -75,6 +76,7 @@ import { UserProfileModal } from "./modals/UserProfile";
 import { UserProfileMutualFriendsModal } from "./modals/UserProfileMutualFriends";
 import { UserProfileMutualGroupsModal } from "./modals/UserProfileMutualGroups";
 import { UserProfileRolesModal } from "./modals/UserProfileRoles";
+import { ViewAsRoleModal } from "./modals/ViewAsRole";
 
 /**
  * Render the modal
@@ -217,8 +219,8 @@ export function RenderModal(props: ActiveModal & { onClose: () => void }) {
       return <PinMessageModal {...modalProps} />;
     case "edit_bot_username":
       return <EditBotUsernameModal {...modalProps} />;
-    case "transfer_ownership":
-      return <TransferOwnershipModal {...modalProps} />;
+    case "avatar_radius":
+      return <AvatarRadiusModal {...modalProps} />;
     case "screen_share_settings":
       return <ScreenShareSettingsModal {...modalProps} />;
     case "screen_share_picker":
@@ -235,6 +237,10 @@ export function RenderModal(props: ActiveModal & { onClose: () => void }) {
       return <CropModal {...modalProps} />;
     case "swap_user":
       return <SwapUserModal {...modalProps} />;
+    case "transfer_ownership":
+      return <TransferOwnershipModal {...modalProps} />;
+    case "view_as_role":
+      return <ViewAsRoleModal {...modalProps} />;
 
     case "quick_switch":
       return <QuickSwitchModal {...modalProps} />;

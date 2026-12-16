@@ -7,7 +7,7 @@ import {
 } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
-import { ForumComment, ForumPost, User } from "stoat.js";
+import { ForumComment, ForumPost, User } from "@stoat/lib";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";

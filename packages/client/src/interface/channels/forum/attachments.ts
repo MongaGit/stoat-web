@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
 
-import type { Client } from "stoat.js";
+import type { Client } from "@stoat/lib";
 
 /** Types we can show a thumbnail for before upload */
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/gif", "image/webp"];

@@ -3,11 +3,12 @@ import {
   createSignal,
   JSX,
   Match,
+  on,
   onCleanup,
   Switch,
 } from "solid-js";
 
-import { Server } from "stoat.js";
+import { Server } from "@stoat/lib";
 import { styled } from "styled-system/jsx";
 
 import { ChannelContextMenu, ServerContextMenu } from "@revolt/app";
@@ -26,11 +27,13 @@ import {
 import { useVoice } from "@revolt/rtc";
 import { useState } from "@revolt/state";
 import { LAYOUT_SECTIONS } from "@revolt/state/stores/Layout";
-import { LoadingScreen } from "@revolt/ui";
+import { LoadingScreen, useSnackbar } from "@revolt/ui";
 
+import { useLingui } from "@lingui/solid/macro";
 import { Keybind, KeybindAction } from "@revolt/keybinds";
 import { SlideDrawer } from "../components/ui/components/navigation/SlideDrawer";
 import { Sidebar } from "./interface/Sidebar";
+import { pendingUpdate } from "./serviceWorkerInterface";
 
 /**
  * Application layout
@@ -39,6 +42,9 @@ const Interface = (props: { children: JSX.Element }) => {
   const state = useState();
   const voice = useVoice();
   const client = useClient();
+  const snackbar = useSnackbar();
+
+  const { t } = useLingui();
   const { openModal, modals, remove } = useModals();
   const { isLoggedIn, isSwapping, lifecycle } = useClientLifecycle();
   const { pathname } = useLocation();
@@ -61,6 +67,25 @@ const Interface = (props: { children: JSX.Element }) => {
       state.auth.setNextPath(pathname);
     }
   });
+
+  createEffect(
+    on(pendingUpdate, (reload) => {
+      if (
+        !reload ||
+        (window.native && window.desktopConfig?.get()?.customFrame)
+      )
+        return;
+
+      snackbar.show({
+        message: t`An update was downloaded and is ready to install.`,
+        action: t`Install update`,
+        onAction: reload,
+        closeOnAction: true,
+        autoCloseDelay: 1e4, // Close after 10 seconds have passed
+        closeable: true,
+      });
+    }),
+  );
 
   function isDisconnected() {
     return [
@@ -201,13 +226,18 @@ const Layout = styled("div", {
   },
   variants: {
     disconnected: {
+      //Shadow paints the home indicator area below in the same colour
       true: {
         color: "var(--md-sys-color-on-primary-container)",
         background: "var(--md-sys-color-primary-container)",
+        boxShadow:
+          "0 var(--inset-bottom) 0 0 var(--md-sys-color-primary-container)",
       },
       false: {
         color: "var(--md-sys-color-outline)",
         background: "var(--md-sys-color-surface-container-high)",
+        boxShadow:
+          "0 var(--inset-bottom) 0 0 var(--md-sys-color-surface-container-high)",
       },
     },
   },
@@ -219,6 +249,8 @@ const Layout = styled("div", {
 const Content = styled("div", {
   base: {
     background: "var(--md-sys-color-surface-container-low)",
+    boxShadow:
+      "0 var(--inset-bottom) 0 0 var(--md-sys-color-surface-container-lowest)",
     display: "flex",
     width: "100%",
     minWidth: 0,

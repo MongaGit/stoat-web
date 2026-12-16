@@ -1,4 +1,4 @@
-import { Client } from "stoat.js";
+import { Client } from "@stoat/lib";
 
 /**
  * Se esta instância permite que o usuário atual crie servidores.
